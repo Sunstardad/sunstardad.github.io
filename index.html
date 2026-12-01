@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sunstardad – Taebong Kim이 만드는 Mac·아이폰·아이패드 앱</title>
-<meta name="description" content="Taebong Kim이 만드는 Mac·아이폰·아이패드 앱을 모아 둔 곳입니다. 맥과 아이폰·아이패드에서 한글(HWP·HWPX) 파일을 여는 무료 뷰어 한별뷰어와, 지워진 파일을 되찾는 Silver Trace가 있습니다.">
-<link rel="canonical" href="https://sunstardad.github.io/">
-<link rel="icon" type="image/png" href="img/icon.png">
+<title>태봉랩스 Taebong Labs – Mac·아이폰·아이패드 앱</title>
+<meta name="description" content="태봉랩스(Taebong Labs)가 만드는 Mac·아이폰·아이패드 앱을 모아 둔 곳입니다. 맥과 아이폰·아이패드에서 한글(HWP·HWPX) 파일을 여는 무료 뷰어 한별뷰어와, 지워진 파일을 되찾는 Silver Trace가 있습니다.">
+<link rel="canonical" href="https://taebonglabs.com/">
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<meta property="og:site_name" content="태봉랩스 Taebong Labs">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sunstardad – 별 둘, 띄웠습니다">
-<meta property="og:description" content="Taebong Kim이 만드는 Mac·아이폰·아이패드 앱. 첫 번째 별은 한별뷰어, 두 번째 별은 Silver Trace입니다.">
-<meta property="og:url" content="https://sunstardad.github.io/">
+<meta property="og:title" content="태봉랩스 Taebong Labs – 별 둘, 띄웠습니다">
+<meta property="og:description" content="태봉랩스가 만드는 Mac·아이폰·아이패드 앱. 첫 번째 별은 한별뷰어, 두 번째 별은 Silver Trace입니다.">
+<meta property="og:url" content="https://taebonglabs.com/">
 <style>
   :root {
     --bg: #090e22; --bg2: #161c40;
@@ -35,7 +36,10 @@
   /* ---------- top bar ---------- */
   .bar { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
   .bar .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 22px; padding-bottom: 22px; }
-  .mark { font-family: var(--mono); font-size: 13px; letter-spacing: .32em; text-decoration: none; }
+  .mark { font-family: var(--mono); font-size: 13px; letter-spacing: .32em; text-decoration: none; display: inline-flex; align-items: center; gap: 12px; }
+  .mark img { border-radius: 8px; box-shadow: 0 0 22px rgba(var(--accent-rgb), .25); }
+  .mark small { font: 12px var(--sans); letter-spacing: .2em; color: var(--muted); border-left: 1px solid var(--line); padding-left: 12px; }
+  @media (max-width: 520px) { .mark small { display: none; } }
   .mark b { color: var(--accent); font-weight: 400; }
   .tools { display: flex; gap: 8px; }
   .tools button { font: 12px var(--mono); letter-spacing: .1em; color: var(--ink); background: transparent;
@@ -186,7 +190,7 @@
 
 <header class="bar">
   <div class="wrap">
-    <a class="mark" href="./" aria-label="Sunstardad">SUN<b>✦</b>STAR<b>·</b>DAD</a>
+    <a class="mark" href="./" aria-label="태봉랩스 Taebong Labs 첫 화면"><img src="img/logo.svg" alt="" width="30" height="30"><span>TAEBONG<b>✦</b>LABS</span><small>태봉랩스</small></a>
     <div class="tools">
       <button type="button" id="lang" aria-label="Switch to English">EN</button>
     </div>
@@ -201,7 +205,7 @@
     <div class="say">
       <p class="mono" data-en="N° 002 — second light, 16 Nov 2026">N° 002 — 2026.11.16 두 번째 관측</p>
       <h1 data-en="Two &lt;em&gt;stars&lt;/em&gt;,&lt;br&gt;now up."><em>별</em> 둘,<br>띄웠습니다.</h1>
-      <p class="lead" data-en="Apps for Mac, iPhone and iPad made by Taebong Kim. The first star is &lt;a href=&quot;https://sunstardad.github.io/hanbyeolviewer/en/&quot;&gt;Hanbyeol Viewer&lt;/a&gt;, a free viewer that opens Korean HWP files on a Mac, iPhone and iPad. The second is &lt;a href=&quot;silvertrace/&quot;&gt;Silver Trace&lt;/a&gt;, which brings back deleted files.">Taebong Kim이 만드는 Mac·아이폰·아이패드 앱입니다. 첫 번째 별은 맥과 아이폰·아이패드에서 한글 파일을 여는 무료 뷰어 <a href="https://sunstardad.github.io/hanbyeolviewer/">한별뷰어</a>, 두 번째 별은 지워진 파일을 되찾는 <a href="silvertrace/">Silver Trace</a>입니다.</p>
+      <p class="lead" data-en="Taebong Labs makes apps for Mac, iPhone and iPad. The first star is &lt;a href=&quot;https://taebonglabs.com/hanbyeolviewer/en/&quot;&gt;Hanbyeol Viewer&lt;/a&gt;, a free viewer that opens Korean HWP files on a Mac, iPhone and iPad. The second is &lt;a href=&quot;silvertrace/&quot;&gt;Silver Trace&lt;/a&gt;, which brings back deleted files.">태봉랩스가 만드는 Mac·아이폰·아이패드 앱입니다. 첫 번째 별은 맥과 아이폰·아이패드에서 한글 파일을 여는 무료 뷰어 <a href="https://taebonglabs.com/hanbyeolviewer/">한별뷰어</a>, 두 번째 별은 지워진 파일을 되찾는 <a href="silvertrace/">Silver Trace</a>입니다.</p>
       <a class="go" href="#catalog" data-en="See the catalog ↓">별 목록 보기 ↓</a>
     </div>
 
@@ -221,7 +225,7 @@
       <path class="link" d="M270 220 L452 118 L506 356 M270 220 L128 392"/>
       <g class="dim" transform="translate(506 356)"><circle class="ring" r="9"/><circle class="dot" r="2.500"/><text x="-34" y="30">N° 003</text></g>
       <g class="dim" transform="translate(128 392)"><circle class="ring" r="9"/><circle class="dot" r="2.500"/><text x="-22" y="30">N° 004</text></g>
-      <a class="first" href="https://sunstardad.github.io/hanbyeolviewer/" aria-label="한별뷰어 소개 보기">
+      <a class="first" href="https://taebonglabs.com/hanbyeolviewer/" aria-label="한별뷰어 소개 보기">
         <g transform="translate(270 220)">
           <circle class="halo" r="120"/>
           <path class="ray" d="M0-150V150M-150 0H150"/>
@@ -263,7 +267,7 @@
         </div>
       </div>
       <div class="links">
-        <a class="go" href="https://sunstardad.github.io/hanbyeolviewer/" data-en="About">소개</a>
+        <a class="go" href="https://taebonglabs.com/hanbyeolviewer/" data-en="About">소개</a>
         <a class="go" href="https://apps.apple.com/kr/app/id6832940512">App Store</a>
       </div>
     </div>
@@ -314,15 +318,15 @@
   <div class="wrap">
     <p class="mono" data-en="Contact">연락</p>
     <h2 class="reveal" data-en="Found a bug, or want a feature?">고칠 곳이나 바라는 기능이 있나요?</h2>
-    <a class="mail" href="mailto:xoxodorik@gmail.com">xoxodorik@gmail.com</a>
+    <a class="mail" href="mailto:support@taebonglabs.com">support@taebonglabs.com</a>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>© 2026 Taebong Kim</p>
-    <p><a href="https://sunstardad.github.io/hanbyeolviewer/privacy.html" data-en="Hanbyeol Viewer privacy policy">한별뷰어 개인정보 처리방침</a></p>
+    <p data-en="© 2026 Taebong Labs · Taebong Kim">© 2026 태봉랩스 Taebong Labs · 대표 김태봉</p>
+    <p><a href="https://taebonglabs.com/hanbyeolviewer/privacy.html" data-en="Hanbyeol Viewer privacy policy">한별뷰어 개인정보 처리방침</a></p>
     <p data-en="Mac, macOS and App Store are trademarks of Apple Inc.">Mac, macOS, App Store는 Apple Inc.의 상표입니다.</p>
   </div>
 </footer>

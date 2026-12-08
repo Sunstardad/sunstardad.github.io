@@ -622,7 +622,9 @@
     tally.classList.toggle('on', n >= 2);
     if (still) draw(0);
   });
-  window.addEventListener('resize', resize);
+  // The hero grows after load on a phone (fonts, dial), not only on window resize: watch the hero itself.
+  if (window.ResizeObserver) { var lastW = 0, lastH = 0; new ResizeObserver(function () { var r = hero.getBoundingClientRect(); if (Math.round(r.width) !== lastW || Math.round(r.height) !== lastH) { lastW = Math.round(r.width); lastH = Math.round(r.height); resize(); } }).observe(hero); }
+  else window.addEventListener('resize', resize);
 
   // The headline's words rise in one after another.
   function splitHeadline() {

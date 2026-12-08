@@ -1,0 +1,89 @@
+/* Taebong Labs language dial (radio dial + jog shuttle). Used by every page: /assets/lang-dial.css + .js.
+   Pages may override the --ld-* colours on #lang-dial to match their own theme. */
+.ld { --ld-panel-1: #1d2826; --ld-panel-2: #151e1d; --ld-line: #2b3a37; --ld-muted: #9fb0ac;
+      --ld-accent: #5fc9bb; --ld-amber: #ffb35c; --ld-needle: #ff6a3d;
+      margin: 6px 0 4px; }
+.ld-wait body { visibility: hidden; }                 /* swap pages: no flash of Korean before the saved language */
+.ld-hide { display: none !important; }
+.ld-ready .ld-nojs { display: none; }
+.ld-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ld-sr:focus-within { position: static; width: auto; height: auto; clip: auto; display: flex; gap: 14px; justify-content: center; margin: 0 0 8px; font-size: 14px; }
+
+.ld-radio { display: flex; align-items: center; gap: 22px; padding: 16px 18px 14px; color: var(--ld-muted);
+            background: linear-gradient(180deg, var(--ld-panel-1), var(--ld-panel-2)); border: 1px solid var(--ld-line); border-radius: 18px;
+            box-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 18px 40px -24px rgba(0,0,0,.8); }
+.ld-dial { position: relative; flex: 1; min-width: 0; height: 112px; border-radius: 10px; overflow: hidden; cursor: pointer;
+           background:
+             radial-gradient(120% 140% at 50% 115%, rgba(255,170,70,.20), rgba(255,170,70,0) 60%),
+             linear-gradient(180deg, #0d1312, #101816 60%, #0c1211);
+           border: 1px solid #263431;
+           box-shadow: inset 0 2px 10px rgba(0,0,0,.7), inset 0 -1px 0 rgba(255,255,255,.03); }
+.ld-dial::after { content: ""; position: absolute; inset: 0; pointer-events: none;   /* glass reflection */
+           background: linear-gradient(170deg, rgba(255,255,255,.07), rgba(255,255,255,0) 38%); }
+.ld-band { position: absolute; right: 12px; bottom: 6px; font: 600 10px/1 ui-monospace, Menlo, monospace;
+           letter-spacing: .25em; color: rgba(255,179,92,.55); }
+.ld-stations, .ld-scale { position: absolute; left: 4%; right: 4%; }
+.ld-stations { top: 22px; height: 24px; }
+.ld-station { position: absolute; transform: translateX(-50%); background: none; border: 0; padding: 2px 6px; margin: 0; cursor: pointer;
+           font: 700 15px/1 "Avenir Next Condensed", "Arial Narrow", -apple-system, sans-serif; letter-spacing: .12em;
+           color: rgba(255,179,92,.45); transition: color .25s, text-shadow .25s; }
+.ld-station::before, .ld-mute::before { content: ""; position: absolute; inset: -13px -4px; }   /* 44px touch target */
+.ld-mute::before { inset: -6px -4px -20px; }   /* grows downward, clear of the knob above */
+.ld-station.on { color: var(--ld-amber); text-shadow: 0 0 10px rgba(255,170,70,.8), 0 0 2px rgba(255,200,140,.9); }
+.ld-scale { top: 50px; height: 50px; }
+.ld-tick { position: absolute; top: 0; width: 1px; background: rgba(255,179,92,.35); }
+.ld-tick.mid { background: rgba(255,179,92,.5); }
+.ld-tick.big { width: 1.5px; background: rgba(255,179,92,.75); }
+.ld-num { position: absolute; top: 24px; transform: translateX(-50%); font: 500 10px/1 ui-monospace, Menlo, monospace; color: rgba(255,179,92,.6); }
+.ld-needle { position: absolute; top: 6px; bottom: 6px; width: 2px; margin-left: -1px; background: var(--ld-needle); border-radius: 1px;
+           box-shadow: 0 0 6px rgba(255,106,61,.9), 0 0 16px rgba(255,106,61,.35); pointer-events: none; }
+.ld-knob-box { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: none; }
+.ld-knob { position: relative; width: 104px; height: 104px; border-radius: 50%; cursor: grab; touch-action: none;
+           background: repeating-conic-gradient(#2d3a38 0 4deg, #1a2422 4deg 8deg);
+           box-shadow: 0 10px 22px -6px rgba(0,0,0,.85), 0 0 0 1px #0b100f, inset 0 1px 1px rgba(255,255,255,.08); }
+.ld-knob:active { cursor: grabbing; }
+.ld-cap { position: absolute; inset: 11px; border-radius: 50%;
+           background: radial-gradient(circle at 35% 28%, #3a4947, #1b2523 62%, #141c1b);
+           box-shadow: inset 0 1px 1px rgba(255,255,255,.12), 0 1px 3px rgba(0,0,0,.6); }
+.ld-dot { position: absolute; left: 50%; top: 16px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%;
+           background: var(--ld-accent); box-shadow: 0 0 8px var(--ld-accent); }
+.ld-knob:focus-visible { outline: 2px solid var(--ld-accent); outline-offset: 4px; }
+.ld-meta { display: flex; align-items: center; gap: 10px; font: 500 11px/1 ui-monospace, Menlo, monospace; color: var(--ld-muted); letter-spacing: .08em; white-space: nowrap; }
+.ld-lamp { width: 8px; height: 8px; border-radius: 50%; background: #23302e; transition: background .2s, box-shadow .2s; }
+.ld-lamp.on { background: var(--ld-accent); box-shadow: 0 0 8px var(--ld-accent); }
+.ld-mute { position: relative; background: none; border: 1px solid var(--ld-line); color: var(--ld-muted); border-radius: 999px; padding: 3px 8px; margin: 0; cursor: pointer; font: inherit; }
+.ld-hint { text-align: center; font-size: 13px; line-height: 1.5; color: var(--ld-muted); margin: 8px 0 0; }
+.ld-hint span { white-space: nowrap; }
+.ld-hint.notice { color: var(--ld-notice, var(--ld-amber)); }
+
+/* Between stations the page content blurs and crackles. */
+.ld-static { position: relative; transition: opacity .15s, filter .15s; }
+.ld-static.ld-fuzz::before { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: var(--ld-noise, 0); mix-blend-mode: screen;
+           background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+           animation: ld-grain .18s steps(3) infinite; }
+@keyframes ld-grain { 0% { background-position: 0 0 } 33% { background-position: -37px 21px } 66% { background-position: 23px -41px } }
+
+@media (max-width: 620px) {
+  .ld-radio { gap: 12px; padding: 12px; }
+  .ld-dial { height: 96px; } .ld-band { display: none; }
+  .ld-station { font-size: 13px; letter-spacing: .06em; }
+  .ld-num:nth-of-type(even) { display: none; }
+  .ld-num:first-of-type { transform: translateX(-25%); } .ld-num:last-of-type { transform: translateX(-75%); }   /* 88 and 108 stay inside the glass */
+  .ld-knob { width: 76px; height: 76px; } .ld-cap { inset: 8px; } .ld-dot { top: 12px; width: 7px; height: 7px; margin-left: -3.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld-static, .ld-station, .ld-lamp { transition: none; }
+  .ld-static.ld-fuzz::before { animation: none; }
+}
+
+/* Line breaks by language. Japanese: keep-all would leave lines unbroken, so normal until the script has put <wbr>
+   between phrases (.ld-phrased), then keep-all so lines break only there. Korean: between words. */
+html[lang="ja"], html[lang="ja"] * { word-break: normal !important; line-break: strict; }   /* beats page keep-all rules */
+html[lang="ja"].ld-phrased :is(h1, h2, h3, h4, figcaption, summary, button, dt, strong, footer, nav a, .say, .go, .cta, .link, .mail, .tag, .tally, .hint, .mono),
+html[lang="ja"].ld-phrased :is(h1, h2, h3, h4, figcaption, summary, button, dt, strong, footer, nav a, .say, .go, .cta, .link, .mail, .tag, .tally, .hint, .mono) * { word-break: keep-all !important; overflow-wrap: break-word; }   /* same list as PHRASED in lang-dial.js */
+html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
+html:is([lang="ja"], [lang="ko"]) :is(h2, h3, figcaption, footer p, .say, strong) { text-wrap: balance; }   /* not h1: it has its own <br>, and balance squeezes its big words */
+html[lang="ja"] { --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+                  --sans: "Hiragino Sans", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif; }
+html[lang="ja"] body { font-family: var(--sans); }
+html[lang] h1, html[lang].ld-phrased h1 { overflow-wrap: normal; }   /* display headlines keep whole words, as before */

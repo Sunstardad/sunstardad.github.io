@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>태봉랩스 Taebong Labs – Mac·아이폰·아이패드 앱</title>
-<meta name="description" content="태봉랩스(Taebong Labs)가 만드는 Mac·아이폰·아이패드 앱을 모아 둔 곳입니다. 맥과 아이폰·아이패드에서 한글(HWP·HWPX) 파일을 여는 무료 뷰어 한별뷰어, 지워진 파일을 되찾는 Silver Trace, 성경을 쉽게 읽고 듣는 이지바이블이 있습니다.">
+<title data-en="Taebong Labs – apps for Mac, iPhone and iPad" data-ja="Taebong Labs – Mac・iPhone・iPad のアプリ">태봉랩스 Taebong Labs – Mac·아이폰·아이패드 앱</title>
+<meta name="description" data-en-content="Apps for Mac, iPhone and iPad made by Taebong Labs: Hanbyeol Viewer, a free viewer that opens Korean HWP and HWPX files on a Mac, iPhone and iPad; Silver Trace, which brings back deleted files; and EzBible, the Bible explained simply and read aloud." data-ja-content="Taebong Labs が作る Mac・iPhone・iPad のアプリを集めました。Mac・iPhone・iPad で韓国のワープロ書類（HWP・HWPX）を開く無料ビューア Hanbyeol Viewer、削除したファイルを取り戻す Silver Trace、聖書をやさしく読んで聞ける EzBible があります。" content="태봉랩스(Taebong Labs)가 만드는 Mac·아이폰·아이패드 앱을 모아 둔 곳입니다. 맥과 아이폰·아이패드에서 한글(HWP·HWPX) 파일을 여는 무료 뷰어 한별뷰어, 지워진 파일을 되찾는 Silver Trace, 성경을 쉽게 읽고 듣는 이지바이블이 있습니다.">
 <link rel="canonical" href="https://taebonglabs.com/">
 <link rel="icon" type="image/svg+xml" href="img/logo.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:site_name" content="태봉랩스 Taebong Labs">
 <meta property="og:type" content="website">
-<meta property="og:title" content="태봉랩스 Taebong Labs – 별 셋, 띄웠습니다">
-<meta property="og:description" content="태봉랩스가 만드는 Mac·아이폰·아이패드 앱. 첫 번째 별은 한별뷰어, 두 번째 별은 Silver Trace, 세 번째 별은 이지바이블입니다.">
+<meta property="og:title" data-en-content="Taebong Labs – Three stars, now up" data-ja-content="Taebong Labs – 星を三つ、灯しました" content="태봉랩스 Taebong Labs – 별 셋, 띄웠습니다">
+<meta property="og:description" data-en-content="Apps for Mac, iPhone and iPad made by Taebong Labs. The first star is Hanbyeol Viewer, the second Silver Trace and the third EzBible." data-ja-content="Taebong Labs が作る Mac・iPhone・iPad のアプリ。一つ目の星は Hanbyeol Viewer、二つ目は Silver Trace、三つ目は EzBible です。" content="태봉랩스가 만드는 Mac·아이폰·아이패드 앱. 첫 번째 별은 한별뷰어, 두 번째 별은 Silver Trace, 세 번째 별은 이지바이블입니다.">
 <meta property="og:url" content="https://taebonglabs.com/">
+<link rel="stylesheet" href="/assets/lang-dial.css">
+<script src="/assets/lang-dial.js"></script>
 <style>
   :root {
     --bg: #090e22; --bg2: #161c40;
@@ -42,12 +44,10 @@
   .mark small { font: 12px var(--sans); letter-spacing: .2em; color: var(--muted); border-left: 1px solid var(--line); padding-left: 12px; }
   @media (max-width: 520px) { .mark small { display: none; } }
   .mark b { color: var(--accent); font-weight: 400; }
-  .tools { display: flex; gap: 8px; }
-  .tools button { font: 12px var(--mono); letter-spacing: .1em; color: var(--ink); background: transparent;
-                  border: 1px solid var(--line); border-radius: 999px; height: 34px; min-width: 34px; padding: 0 12px;
-                  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-  .tools button:hover { border-color: var(--accent); color: var(--accent); }
-  .tools svg { width: 15px; height: 15px; fill: currentColor; }
+  /* language dial: on the night sky, across the top of the hero */
+  #lang-dial { grid-column: 1 / -1; align-self: start; order: -2; cursor: default; margin: 0 0 8px;
+               --ld-panel-1: rgba(22, 28, 64, .82); --ld-panel-2: rgba(9, 14, 34, .9);
+               --ld-line: var(--line); --ld-muted: var(--muted); --ld-accent: var(--accent); }
 
   /* ---------- hero ---------- */
   .hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; display: flex; cursor: crosshair; }
@@ -58,6 +58,8 @@
   h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(56px, 10.5vw, 156px); line-height: 1.04;
        letter-spacing: -.04em; margin: 14px 0 26px; word-break: keep-all; }
   h1 em { font-style: normal; color: var(--accent); }
+  html[lang="ja"] h1 { font-size: clamp(44px, 7.2vw, 108px); }   /* five kanji/kana a line, so 星を三つ、/ 灯しました stay whole */
+  html[lang="ko"] h1 { font-size: clamp(56px, 9.4vw, 110px); }   /* 띄웠습니다. stays in its column, clear of the star chart */
   .lead { font-size: clamp(17px, 1.6vw, 21px); max-width: 30em; margin: 0 0 30px; color: rgba(var(--ink-rgb), .86); }
   .lead a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
   .go { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; letter-spacing: .12em;
@@ -177,6 +179,12 @@
     .row .links { justify-content: flex-start; }
     .ways li { grid-template-columns: 1fr; gap: 10px; }
   }
+  @media (max-width: 520px) {   /* "Hanbyeol Viewer" stays on one line */
+    .row .app { gap: 14px; }
+    .row img, .row.empty .slot { width: 60px; height: 60px; }
+    .row h3 { font-size: 24px; }
+    .row.empty h3 { font-size: 20px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .aurora i, h1 em, .row:not(.empty)::before, .row.empty .slot { animation: none; }
@@ -192,10 +200,7 @@
 
 <header class="bar">
   <div class="wrap">
-    <a class="mark" href="./" aria-label="태봉랩스 Taebong Labs 첫 화면"><img src="img/logo.svg" alt="" width="30" height="30"><span>TAEBONG<b>✦</b>LABS</span><small>태봉랩스</small></a>
-    <div class="tools">
-      <button type="button" id="lang" aria-label="Switch to English">EN</button>
-    </div>
+    <a class="mark" href="./" aria-label="태봉랩스 Taebong Labs 첫 화면" data-en-aria-label="Taebong Labs home" data-ja-aria-label="Taebong Labs のホーム"><img src="img/logo.svg" alt="" width="30" height="30"><span>TAEBONG<b>✦</b>LABS</span><small>태봉랩스</small></a>
   </div>
 </header>
 
@@ -204,14 +209,15 @@
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="wrap">
+    <div id="lang-dial" class="ld" data-static=".hero .say, .hero .chart, main > section"></div>
     <div class="say">
-      <p class="mono" data-en="N° 003 — third light, December 2026">N° 003 — 2026.12 세 번째 관측</p>
-      <h1 data-en="Three &lt;em&gt;stars&lt;/em&gt;,&lt;br&gt;now up."><em>별</em> 셋,<br>띄웠습니다.</h1>
-      <p class="lead" data-en="Taebong Labs makes apps for Mac, iPhone and iPad. The first star is &lt;a href=&quot;https://taebonglabs.com/hanbyeolviewer/en/&quot;&gt;Hanbyeol Viewer&lt;/a&gt;, a free viewer that opens Korean HWP files on a Mac, iPhone and iPad. The second is &lt;a href=&quot;silvertrace/&quot;&gt;Silver Trace&lt;/a&gt;, which brings back deleted files. The third is &lt;a href=&quot;ezbible/&quot;&gt;EzBible&lt;/a&gt;, the whole Bible explained simply and read aloud, on iPhone and iPad.">태봉랩스가 만드는 Mac·아이폰·아이패드 앱입니다. 첫 번째 별은 맥과 아이폰·아이패드에서 한글 파일을 여는 무료 뷰어 <a href="https://taebonglabs.com/hanbyeolviewer/">한별뷰어</a>, 두 번째 별은 지워진 파일을 되찾는 <a href="silvertrace/">Silver Trace</a>, 세 번째 별은 성경 모든 절을 쉽게 풀어 주고 읽어 주는 아이폰·아이패드 앱 <a href="ezbible/">이지바이블</a>입니다.</p>
-      <a class="go" href="#catalog" data-en="See the catalog ↓">별 목록 보기 ↓</a>
+      <p class="mono" data-en="N° 003 — third light, December 2026" data-ja="N° 003 — 2026.12 三度目の観測">N° 003 — 2026.12 세 번째 관측</p>
+      <h1 data-en="Three &lt;em&gt;stars&lt;/em&gt;,&lt;br&gt;now up." data-ja="&lt;em&gt;星&lt;/em&gt;を三つ、&lt;br&gt;灯しました"><em>별</em> 셋,<br>띄웠습니다.</h1>
+      <p class="lead" data-en="Taebong Labs makes apps for Mac, iPhone and iPad. The first star is &lt;a href=&quot;https://taebonglabs.com/hanbyeolviewer/en/&quot;&gt;Hanbyeol Viewer&lt;/a&gt;, a free viewer that opens Korean HWP files on a Mac, iPhone and iPad. The second is &lt;a href=&quot;silvertrace/&quot;&gt;Silver Trace&lt;/a&gt;, which brings back deleted files. The third is &lt;a href=&quot;ezbible/&quot;&gt;EzBible&lt;/a&gt;, the whole Bible explained simply and read aloud, on iPhone and iPad." data-ja="Taebong Labs が作る Mac・iPhone・iPad のアプリです。一つ目の星は、Mac・iPhone・iPad で韓国のワープロ書類（HWP）を開く無料ビューア &lt;a href=&quot;https://taebonglabs.com/hanbyeolviewer/ja/&quot;&gt;Hanbyeol Viewer&lt;/a&gt;。二つ目の星は、削除したファイルを取り戻す &lt;a href=&quot;silvertrace/&quot;&gt;Silver Trace&lt;/a&gt;。三つ目の星は、聖書のすべての節をやさしく解説して読み上げる iPhone・iPad アプリ &lt;a href=&quot;ezbible/&quot;&gt;EzBible&lt;/a&gt; です。">태봉랩스가 만드는 Mac·아이폰·아이패드 앱입니다. 첫 번째 별은 맥과 아이폰·아이패드에서 한글 파일을 여는 무료 뷰어 <a href="https://taebonglabs.com/hanbyeolviewer/">한별뷰어</a>, 두 번째 별은 지워진 파일을 되찾는 <a href="silvertrace/">Silver Trace</a>, 세 번째 별은 성경 모든 절을 쉽게 풀어 주고 읽어 주는 아이폰·아이패드 앱 <a href="ezbible/">이지바이블</a>입니다.</p>
+      <a class="go" href="#catalog" data-en="See the catalog ↓" data-ja="星の一覧を見る ↓">별 목록 보기 ↓</a>
     </div>
 
-    <svg class="chart" viewBox="0 0 600 520" role="img" aria-label="별자리표: 첫 번째 별 한별뷰어, 두 번째 별 Silver Trace, 세 번째 별 이지바이블, 그리고 아직 이름 없는 별">
+    <svg class="chart" viewBox="0 0 600 520" role="img" aria-label="별자리표: 첫 번째 별 한별뷰어, 두 번째 별 Silver Trace, 세 번째 별 이지바이블, 그리고 아직 이름 없는 별" data-en-aria-label="Star chart: the first star Hanbyeol Viewer, the second Silver Trace, the third EzBible, and a star not named yet" data-ja-aria-label="星図：一つ目の星 Hanbyeol Viewer、二つ目の星 Silver Trace、三つ目の星 EzBible、そしてまだ名前のない星">
       <defs>
         <radialGradient id="halo">
           <stop offset="0" stop-color="rgb(var(--accent-rgb))" stop-opacity=".55"/>
@@ -226,16 +232,16 @@
       <text x="306" y="18">+60°</text><text x="306" y="84">+30°</text><text x="492" y="254">6h</text>
       <path class="link" d="M270 220 L452 118 L506 356 M270 220 L128 392"/>
       <g class="dim" transform="translate(128 392)"><circle class="ring" r="9"/><circle class="dot" r="2.500"/><text x="-22" y="30">N° 004</text></g>
-      <a class="first" href="https://taebonglabs.com/hanbyeolviewer/" aria-label="한별뷰어 소개 보기">
+      <a class="first" href="https://taebonglabs.com/hanbyeolviewer/" data-en-href="https://taebonglabs.com/hanbyeolviewer/en/" data-ja-href="https://taebonglabs.com/hanbyeolviewer/ja/" aria-label="한별뷰어 소개 보기" data-en-aria-label="About Hanbyeol Viewer" data-ja-aria-label="Hanbyeol Viewer の紹介を見る">
         <g transform="translate(270 220)">
           <circle class="halo" r="120"/>
           <path class="ray" d="M0-150V150M-150 0H150"/>
           <path class="body" d="M0-54C5-14 14-5 54 0 14 5 5 14 0 54-5 14-14 5-54 0-14-5-5-14 0-54z"/>
-          <text class="name" x="40" y="-34" data-en="Hanbyeol Viewer">한별뷰어</text>
+          <text class="name" x="40" y="-34" data-en="Hanbyeol Viewer" data-ja="Hanbyeol Viewer">한별뷰어</text>
           <text x="41" y="-64">N° 001 · macOS</text>
         </g>
       </a>
-      <a class="first second" href="silvertrace/" aria-label="Silver Trace 소개 보기">
+      <a class="first second" href="silvertrace/" aria-label="Silver Trace 소개 보기" data-en-aria-label="About Silver Trace" data-ja-aria-label="Silver Trace の紹介を見る">
         <g transform="translate(452 118)">
           <g transform="scale(.5)">
             <circle class="halo" r="120"/>
@@ -246,70 +252,70 @@
           <text x="23" y="-40">N° 002 · macOS</text>
         </g>
       </a>
-      <a class="first second third" href="ezbible/" aria-label="이지바이블 소개 보기">
+      <a class="first second third" href="ezbible/" aria-label="이지바이블 소개 보기" data-en-aria-label="About EzBible" data-ja-aria-label="EzBible の紹介を見る">
         <g transform="translate(506 356)">
           <g transform="scale(.42)">
             <circle class="halo" r="120"/>
             <path class="ray" d="M0-150V150M-150 0H150"/>
             <path class="body" d="M0-54C5-14 14-5 54 0 14 5 5 14 0 54-5 14-14 5-54 0-14-5-5-14 0-54z"/>
           </g>
-          <text class="name" x="-20" y="44" text-anchor="end" data-en="EzBible">이지바이블</text>
+          <text class="name" x="-20" y="44" text-anchor="end" data-en="EzBible" data-ja="EzBible">이지바이블</text>
           <text x="-20" y="66" text-anchor="end">N° 003 · iOS</text>
         </g>
       </a>
     </svg>
   </div>
-  <p class="hint mono" data-en="Click the sky to add a star">하늘을 누르면 별이 하나 생깁니다</p>
+  <p class="hint mono" data-en="Click the sky to add a star" data-ja="空を押すと、星がひとつ生まれます">하늘을 누르면 별이 하나 생깁니다</p>
   <p class="tally mono" id="tally" aria-live="polite"></p>
 </div>
 
 <section id="catalog">
   <div class="wrap">
-    <p class="mono" data-en="Catalog">별 목록</p>
-    <h2 class="reveal" data-en="Three so far. More when they are ready.">지금은 셋. 다음 별은 준비되면 띄웁니다.</h2>
+    <p class="mono" data-en="Catalog" data-ja="星の一覧">별 목록</p>
+    <h2 class="reveal" data-en="Three so far. More when they are ready." data-ja="いまは三つ。次の星も、準備ができたら灯します。">지금은 셋. 다음 별은 준비되면 띄웁니다.</h2>
 
     <div class="row reveal">
       <div class="no">N° 001</div>
       <div class="app">
-        <img src="img/icon.png" alt="한별뷰어 앱 아이콘" width="76" height="76">
+        <img src="img/icon.png" alt="한별뷰어 앱 아이콘" data-en-alt="Hanbyeol Viewer app icon" data-ja-alt="Hanbyeol Viewer のアプリアイコン" width="76" height="76">
         <div>
-          <h3 data-en="Hanbyeol Viewer">한별뷰어</h3>
-          <p data-en="Opens HWP and HWPX files on a Mac, iPhone and iPad, converts them to PDF, reads them aloud, translates selected sentences, and records and transcribes classes. Free, for macOS 26, iOS 26 and iPadOS 26 or later.">맥과 아이폰·아이패드에서 한글(HWP·HWPX) 파일을 열고, PDF로 바꾸고, 소리로 읽어 주고, 고른 문장을 번역합니다. 수업을 녹음해 받아 적기도 합니다. 무료, macOS 26·iOS 26·iPadOS 26 이상.</p>
-          <p class="mono" style="margin-top:8px;text-transform:none;letter-spacing:.04em" data-en="Version 2.1 — now on iPhone (including iPhone Duo) and iPad, with document scanning and Apple Pencil highlighting">버전 2.1 — 아이폰(듀오 포함)·아이패드 지원, 문서 스캔과 애플 펜슬 형광펜</p>
+          <h3 data-en="Hanbyeol Viewer" data-ja="Hanbyeol Viewer">한별뷰어</h3>
+          <p data-en="Opens HWP and HWPX files on a Mac, iPhone and iPad, converts them to PDF, reads them aloud, translates selected sentences, and records and transcribes classes. Free, for macOS 26, iOS 26 and iPadOS 26 or later." data-ja="Mac・iPhone・iPad で韓国のワープロ書類（HWP・HWPX）を開き、PDF に変換し、音声で読み上げ、選んだ文を翻訳します。授業を録音して文字起こしもします。無料、macOS 26・iOS 26・iPadOS 26 以降。">맥과 아이폰·아이패드에서 한글(HWP·HWPX) 파일을 열고, PDF로 바꾸고, 소리로 읽어 주고, 고른 문장을 번역합니다. 수업을 녹음해 받아 적기도 합니다. 무료, macOS 26·iOS 26·iPadOS 26 이상.</p>
+          <p class="mono" style="margin-top:8px;text-transform:none;letter-spacing:.04em" data-en="Version 2.1 — now on iPhone (including iPhone Duo) and iPad, with document scanning and Apple Pencil highlighting" data-ja="バージョン 2.1 — iPhone（iPhone Duo を含む）・iPad に対応、書類のスキャンと Apple Pencil でのハイライト">버전 2.1 — 아이폰(듀오 포함)·아이패드 지원, 문서 스캔과 애플 펜슬 형광펜</p>
         </div>
       </div>
       <div class="links">
-        <a class="go" href="https://taebonglabs.com/hanbyeolviewer/" data-en="About">소개</a>
-        <a class="go" href="https://apps.apple.com/kr/app/id6832940512">App Store</a>
+        <a class="go" href="https://taebonglabs.com/hanbyeolviewer/" data-en-href="https://taebonglabs.com/hanbyeolviewer/en/" data-ja-href="https://taebonglabs.com/hanbyeolviewer/ja/" data-en="About" data-ja="紹介">소개</a>
+        <a class="go" href="https://apps.apple.com/kr/app/id6832940512" data-en-href="https://apps.apple.com/app/id6832940512" data-ja-href="https://apps.apple.com/jp/app/id6832940512">App Store</a>
       </div>
     </div>
 
     <div class="row reveal">
       <div class="no">N° 002</div>
       <div class="app">
-        <img src="img/silvertrace.png" alt="Silver Trace 앱 아이콘" width="76" height="76">
+        <img src="img/silvertrace.png" alt="Silver Trace 앱 아이콘" data-en-alt="Silver Trace app icon" data-ja-alt="Silver Trace のアプリアイコン" width="76" height="76">
         <div>
           <h3>Silver Trace</h3>
-          <p data-en="Brings back photos, videos and documents from deleted files or a formatted SD card or USB stick. It tells you the odds before it scans. For macOS 14 or later, in Korean, English and Japanese.">지운 파일이나 포맷한 SD 카드·USB 메모리에서 사진·영상·문서를 되찾습니다. 스캔하기 전에 되찾을 가능성부터 알려 줍니다. macOS 14 이상, 한국어·영어·일본어.</p>
+          <p data-en="Brings back photos, videos and documents from deleted files or a formatted SD card or USB stick. It tells you the odds before it scans. For macOS 14 or later, in Korean, English and Japanese." data-ja="削除したファイルや、フォーマットした SD カード・USB メモリから、写真・動画・書類を取り戻します。スキャンする前に、取り戻せる可能性を先にお知らせします。macOS 14 以降、韓国語・英語・日本語。">지운 파일이나 포맷한 SD 카드·USB 메모리에서 사진·영상·문서를 되찾습니다. 스캔하기 전에 되찾을 가능성부터 알려 줍니다. macOS 14 이상, 한국어·영어·일본어.</p>
         </div>
       </div>
       <div class="links">
-        <a class="go" href="silvertrace/" data-en="About">소개</a>
-        <a class="go" href="silvertrace/SilverTrace-0.2.0.dmg" data-en="Download">내려받기</a>
+        <a class="go" href="silvertrace/" data-en="About" data-ja="紹介">소개</a>
+        <a class="go" href="silvertrace/SilverTrace-0.2.0.dmg" data-en="Download" data-ja="ダウンロード">내려받기</a>
       </div>
     </div>
 
     <div class="row reveal">
       <div class="no">N° 003</div>
       <div class="app">
-        <img src="ezbible/icon.png" alt="이지바이블 앱 아이콘" width="76" height="76" style="border-radius:18px">
+        <img src="ezbible/icon.png" alt="이지바이블 앱 아이콘" data-en-alt="EzBible app icon" data-ja-alt="EzBible のアプリアイコン" width="76" height="76" style="border-radius:18px">
         <div>
-          <h3 data-en="EzBible">이지바이블</h3>
-          <p data-en="All 66 books, one verse at a time, with a plain explanation under every verse and every verse read aloud. English (BSB) and Korean (1961 Korean Revised Version) side by side. Free with no ads, for iPhone (including iPhone Duo) and iPad.">성경 66권을 한 절씩, 모든 절 아래 쉬운 풀이와 함께 읽고 듣습니다. 개역한글 본문 그대로, 영어(BSB)도 나란히. 광고 없는 무료 앱, 아이폰(듀오 포함)·아이패드.</p>
+          <h3 data-en="EzBible" data-ja="EzBible">이지바이블</h3>
+          <p data-en="All 66 books, one verse at a time, with a plain explanation under every verse and every verse read aloud. English (BSB) and Korean (1961 Korean Revised Version) side by side. Free with no ads, for iPhone (including iPhone Duo) and iPad." data-ja="聖書66巻を一節ずつ、すべての節の下のやさしい解説と一緒に読み、聞けます。韓国語は改訳ハングル版（1961年）の本文そのまま、英語（BSB）も並べて。広告のない無料アプリ、iPhone（iPhone Duo を含む）・iPad。">성경 66권을 한 절씩, 모든 절 아래 쉬운 풀이와 함께 읽고 듣습니다. 개역한글 본문 그대로, 영어(BSB)도 나란히. 광고 없는 무료 앱, 아이폰(듀오 포함)·아이패드.</p>
         </div>
       </div>
       <div class="links">
-        <a class="go" href="ezbible/" data-en="About">소개</a>
+        <a class="go" href="ezbible/" data-en="About" data-ja="紹介">소개</a>
         <a class="go" href="https://apps.apple.com/app/id6842729838">App Store</a>
       </div>
     </div>
@@ -318,7 +324,7 @@
       <div class="no">N° 004</div>
       <div class="app">
         <div class="slot" aria-hidden="true">?</div>
-        <div><h3 data-en="Not named yet">아직 이름 없는 별</h3></div>
+        <div><h3 data-en="Not named yet" data-ja="まだ名前のない星">아직 이름 없는 별</h3></div>
       </div>
       <div class="links"></div>
     </div>
@@ -327,24 +333,24 @@
 
 <section id="ways">
   <div class="wrap">
-    <p class="mono" data-en="How I build">만드는 방식</p>
-    <h2 class="reveal" data-en="How I build, for now.">지금은 이렇게 만듭니다.</h2>
+    <p class="mono" data-en="How I build" data-ja="作り方">만드는 방식</p>
+    <h2 class="reveal" data-en="How I build, for now." data-ja="いまは、こう作っています。">지금은 이렇게 만듭니다.</h2>
     <ol class="ways reveal">
-      <li><div><strong data-en="On the device, where possible.">되도록 기기 안에서 처리합니다.</strong>
-          <span data-en="Hanbyeol Viewer converts, reads aloud, translates, transcribes and summarizes on your Mac, iPhone or iPad.">한별뷰어는 변환도, 읽어주기도, 번역도, 받아쓰기와 요약도 Mac·아이폰·아이패드 안에서 합니다.</span></div></li>
-      <li><div><strong data-en="Nothing the app does not need.">필요 없는 것은 넣지 않습니다.</strong>
-          <span data-en="Hanbyeol Viewer and EzBible have no ads, no account and collect no data.">한별뷰어와 이지바이블에는 광고도, 계정도, 수집하는 정보도 없습니다.</span></div></li>
-      <li><div><strong data-en="What it cannot do is written down too.">안 되는 것은 안 된다고 적습니다.</strong>
-          <span data-en="Each app page lists its limits next to its features.">소개 글에 못 하는 일도 함께 씁니다.</span></div></li>
+      <li><div><strong data-en="On the device, where possible." data-ja="できるだけデバイスの中で処理します。">되도록 기기 안에서 처리합니다.</strong>
+          <span data-en="Hanbyeol Viewer converts, reads aloud, translates, transcribes and summarizes on your Mac, iPhone or iPad." data-ja="Hanbyeol Viewer は、変換も、読み上げも、翻訳も、文字起こしと要約も、Mac・iPhone・iPad の中で行います。">한별뷰어는 변환도, 읽어주기도, 번역도, 받아쓰기와 요약도 Mac·아이폰·아이패드 안에서 합니다.</span></div></li>
+      <li><div><strong data-en="Nothing the app does not need." data-ja="必要のないものは入れません。">필요 없는 것은 넣지 않습니다.</strong>
+          <span data-en="Hanbyeol Viewer and EzBible have no ads, no account and collect no data." data-ja="Hanbyeol Viewer と EzBible には、広告も、アカウントも、収集する情報もありません。">한별뷰어와 이지바이블에는 광고도, 계정도, 수집하는 정보도 없습니다.</span></div></li>
+      <li><div><strong data-en="What it cannot do is written down too." data-ja="できないことは、できないと書きます。">안 되는 것은 안 된다고 적습니다.</strong>
+          <span data-en="Each app page lists its limits next to its features." data-ja="紹介ページには、できないことも一緒に書きます。">소개 글에 못 하는 일도 함께 씁니다.</span></div></li>
     </ol>
-    <p class="mono" style="margin-top:28px;text-transform:none;letter-spacing:.04em" data-en="Details differ by app and version. Each app's privacy policy has the exact terms.">앱과 버전에 따라 다를 수 있습니다. 정확한 내용은 각 앱의 개인정보 처리방침에 적습니다.</p>
+    <p class="mono" style="margin-top:28px;text-transform:none;letter-spacing:.04em" data-en="Details differ by app and version. Each app's privacy policy has the exact terms." data-ja="アプリやバージョンによって異なる場合があります。正確な内容は、各アプリのプライバシーポリシーに記載しています。">앱과 버전에 따라 다를 수 있습니다. 정확한 내용은 각 앱의 개인정보 처리방침에 적습니다.</p>
   </div>
 </section>
 
 <section id="hello" class="hello">
   <div class="wrap">
-    <p class="mono" data-en="Contact">연락</p>
-    <h2 class="reveal" data-en="Found a bug, or want a feature?">고칠 곳이나 바라는 기능이 있나요?</h2>
+    <p class="mono" data-en="Contact" data-ja="お問い合わせ">연락</p>
+    <h2 class="reveal" data-en="Found a bug, or want a feature?" data-ja="直してほしいところや、ほしい機能はありますか？">고칠 곳이나 바라는 기능이 있나요?</h2>
     <a class="mail" href="mailto:support@taebonglabs.com">support@taebonglabs.com</a>
   </div>
 </section>
@@ -352,9 +358,9 @@
 
 <footer>
   <div class="wrap">
-    <p data-en="© 2026 Taebong Labs · Taebong Kim · Business registration no. 713-24-02357">© 2026 태봉랩스 Taebong Labs · 대표 김태봉 · 사업자등록번호 713-24-02357</p>
-    <p><a href="https://taebonglabs.com/hanbyeolviewer/privacy.html" data-en="Hanbyeol Viewer privacy policy">한별뷰어 개인정보 처리방침</a> · <a href="ezbible/privacy.html" data-en="EzBible privacy policy">이지바이블 개인정보 처리방침</a></p>
-    <p data-en="Mac, macOS, iPhone, iPad and App Store are trademarks of Apple Inc.">Mac, macOS, iPhone, iPad, App Store는 Apple Inc.의 상표입니다.</p>
+    <p data-en="© 2026 Taebong Labs · Taebong Kim · Business registration no. 713-24-02357" data-ja="© 2026 Taebong Labs · 代表 Taebong&nbsp;Kim · 事業者登録番号 713-24-02357">© 2026 태봉랩스 Taebong Labs · 대표 김태봉 · 사업자등록번호 713-24-02357</p>
+    <p><a href="https://taebonglabs.com/hanbyeolviewer/privacy.html" data-en="Hanbyeol Viewer privacy policy" data-ja="Hanbyeol Viewer プライバシーポリシー">한별뷰어 개인정보 처리방침</a> · <a href="ezbible/privacy.html" data-en="EzBible privacy policy" data-ja="EzBible プライバシーポリシー">이지바이블 개인정보 처리방침</a></p>
+    <p data-en="Mac, macOS, iPhone, iPad and App Store are trademarks of Apple Inc." data-ja="Mac、macOS、iPhone、iPad、App&nbsp;Store は Apple&nbsp;Inc. の商標です。">Mac, macOS, iPhone, iPad, App&nbsp;Store는 Apple&nbsp;Inc.의 상표입니다.</p>
   </div>
 </footer>
 
@@ -600,7 +606,7 @@
   });
   hero.addEventListener('pointerleave', function () { if (chart) chart.style.transform = ''; });
   hero.addEventListener('click', function (e) {
-    if (e.target.closest('a, button')) return;
+    if (e.target.closest('a, button, .ld')) return;
     var r = hero.getBoundingClientRect();
     var at = { x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() };
     placed.push(at);
@@ -611,26 +617,12 @@
         dust.push({ x: at.x, y: at.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 1 + Math.random() * 1.6, life: max, max: max, gold: true });
       }
     }
-    var n = placed.length, en = root.lang === 'en';
-    tally.textContent = n < 2 ? '' : (en ? 'Stars you added: ' + n : '띄운 별 ' + n + '개');
+    var n = placed.length, lang = root.lang;
+    tally.textContent = n < 2 ? '' : lang === 'en' ? 'Stars you added: ' + n : lang === 'ja' ? '灯した星 ' + n + ' 個' : '띄운 별 ' + n + '개';
     tally.classList.toggle('on', n >= 2);
     if (still) draw(0);
   });
   window.addEventListener('resize', resize);
-
-  var langBtn = document.getElementById('lang');
-  langBtn.addEventListener('click', function () {
-    var en = root.lang !== 'en';
-    root.lang = en ? 'en' : 'ko';
-    var nodes = document.querySelectorAll('[data-en]');
-    for (var i = 0; i < nodes.length; i++) {
-      var el = nodes[i];
-      if (el.getAttribute('data-ko') === null) el.setAttribute('data-ko', el.innerHTML);
-      el.innerHTML = en ? el.getAttribute('data-en') : el.getAttribute('data-ko');
-    }
-    langBtn.textContent = en ? '한국어' : 'EN';
-    langBtn.setAttribute('aria-label', en ? '한국어로 보기' : 'Switch to English');
-  });
 
   // The headline's words rise in one after another.
   function splitHeadline() {
@@ -659,7 +651,7 @@
     })(h1);
   }
   splitHeadline();
-  document.getElementById('lang').addEventListener('click', splitHeadline);
+  document.addEventListener('taebonglabs:lang', splitHeadline);   // the language dial swapped the text
 
   var reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !still) {

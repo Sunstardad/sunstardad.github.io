@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Silver Trace – 지워진 파일을 되찾는 Mac 앱</title>
-<meta name="description" content="Silver Trace는 지운 파일이나 포맷한 SD 카드·USB 메모리에서 사진·영상·문서를 되찾는 Mac 앱입니다. 스캔하기 전에 되찾을 가능성부터 알려 줍니다.">
+<title data-en="Silver Trace – a Mac app that brings back deleted files" data-ja="Silver Trace – 削除したファイルを取り戻す Mac アプリ">Silver Trace – 지워진 파일을 되찾는 Mac 앱</title>
+<meta name="description" data-en-content="Silver Trace is a Mac app that brings back photos, videos and documents from deleted files or a formatted SD card or USB stick. Before it scans, it tells you how likely that is." data-ja-content="Silver Trace は、削除したファイルや、フォーマットした SD カード・USB メモリから、写真・動画・書類を取り戻す Mac アプリです。スキャンする前に、取り戻せる可能性を先にお知らせします。" content="Silver Trace는 지운 파일이나 포맷한 SD 카드·USB 메모리에서 사진·영상·문서를 되찾는 Mac 앱입니다. 스캔하기 전에 되찾을 가능성부터 알려 줍니다.">
 <link rel="canonical" href="https://taebonglabs.com/silvertrace/">
 <link rel="icon" type="image/png" href="../img/silvertrace.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Silver Trace – 지워진 파일을 되찾는 Mac 앱">
-<meta property="og:description" content="지운 파일이나 포맷한 카드에서 사진·영상·문서를 되찾습니다. 스캔하기 전에 가능성부터 알려 줍니다.">
+<meta property="og:title" data-en-content="Silver Trace – a Mac app that brings back deleted files" data-ja-content="Silver Trace – 削除したファイルを取り戻す Mac アプリ" content="Silver Trace – 지워진 파일을 되찾는 Mac 앱">
+<meta property="og:description" data-en-content="Brings back photos, videos and documents from deleted files or a formatted card. Before it scans, it tells you the odds." data-ja-content="削除したファイルやフォーマットしたカードから、写真・動画・書類を取り戻します。スキャンする前に、可能性を先にお知らせします。" content="지운 파일이나 포맷한 카드에서 사진·영상·문서를 되찾습니다. 스캔하기 전에 가능성부터 알려 줍니다.">
 <meta property="og:url" content="https://taebonglabs.com/silvertrace/">
 <meta property="og:image" content="https://taebonglabs.com/img/silvertrace.png">
+<link rel="stylesheet" href="/assets/lang-dial.css">
+<script src="/assets/lang-dial.js"></script>
 <style>
   :root {
     --bg: #090e22; --bg2: #161c40;
@@ -36,12 +38,8 @@
   .bar .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 22px; padding-bottom: 22px; }
   .mark { font-family: var(--mono); font-size: 13px; letter-spacing: .32em; text-decoration: none; }
   .mark b { color: var(--accent); font-weight: 400; }
-  .tools { display: flex; gap: 8px; }
-  .tools button { font: 12px var(--mono); letter-spacing: .1em; color: var(--ink); background: transparent;
-                  border: 1px solid var(--line); border-radius: 999px; height: 34px; min-width: 34px; padding: 0 12px;
-                  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-  .tools button:hover { border-color: var(--accent); color: var(--accent); }
-  .tools svg { width: 15px; height: 15px; fill: currentColor; }
+  #lang-dial { --ld-panel-1: rgba(22, 28, 64, .82); --ld-panel-2: rgba(9, 14, 34, .9);
+               --ld-line: var(--line); --ld-muted: var(--muted); --ld-accent: var(--accent); }
 
   .top { padding: 56px 0 88px; }
   .top .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
@@ -92,7 +90,7 @@
            box-shadow: 0 24px 60px rgba(0, 0, 0, .28); }
   .frame img { display: block; width: 100%; height: auto; }
   .frame .day { display: none; }
-  html:not([lang="en"]) .frame .en, html[lang="en"] .frame .ko { display: none; }
+  html:not([lang="en"]):not([lang="ja"]) .frame .en, html[lang="en"] .frame .ko, html[lang="ja"] .frame .ko { display: none; }
   .note { margin: 36px 0 0; text-transform: none; letter-spacing: .04em; }
 
   .origin { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 56px; align-items: center; }
@@ -134,12 +132,10 @@
 
 <header class="bar">
   <div class="wrap">
-    <a class="mark" href="../" aria-label="태봉랩스 첫 화면으로">TAEBONG<b>✦</b>LABS</a>
-    <div class="tools">
-      <button type="button" id="lang" aria-label="Switch to English">EN</button>
-    </div>
+    <a class="mark" href="../" aria-label="태봉랩스 첫 화면으로" data-en-aria-label="Taebong Labs home" data-ja-aria-label="Taebong Labs のホーム">TAEBONG<b>✦</b>LABS</a>
   </div>
 </header>
+<div class="wrap"><div id="lang-dial" class="ld"></div></div>
 
 <main>
 <div class="top">
@@ -147,132 +143,132 @@
     <div>
       <p class="mono">N° 002 · macOS</p>
       <h1>Silver Trace</h1>
-      <p class="lead" data-en="A Mac app that brings back photos, videos and documents from deleted files or a formatted SD card or USB stick. Before it scans, it tells you how likely that is.">지운 파일이나 포맷한 SD 카드·USB 메모리에서 사진·영상·문서를 되찾는 Mac 앱입니다. 스캔하기 전에 되찾을 가능성부터 알려 줍니다.</p>
+      <p class="lead" data-en="A Mac app that brings back photos, videos and documents from deleted files or a formatted SD card or USB stick. Before it scans, it tells you how likely that is." data-ja="削除したファイルや、フォーマットした SD カード・USB メモリから、写真・動画・書類を取り戻す Mac アプリです。スキャンする前に、取り戻せる可能性を先にお知らせします。">지운 파일이나 포맷한 SD 카드·USB 메모리에서 사진·영상·문서를 되찾는 Mac 앱입니다. 스캔하기 전에 되찾을 가능성부터 알려 줍니다.</p>
       <div class="get">
-        <a class="go main" href="SilverTrace-0.2.0.dmg" data-en="Download for Mac ↓">Mac용 내려받기 ↓</a>
-        <span class="mono" data-en="Version 0.2.0 · 3.5 MB · macOS 14 or later · Apple silicon and Intel · Korean, English, Japanese">버전 0.2.0 · 3.5MB · macOS 14 이상 · Apple 칩과 Intel 모두 · 한국어·English·日本語</span>
+        <a class="go main" href="SilverTrace-0.2.0.dmg" data-en="Download for Mac ↓" data-ja="Mac 版をダウンロード ↓">Mac용 내려받기 ↓</a>
+        <span class="mono" data-en="Version 0.2.0 · 3.5 MB · macOS 14 or later · Apple silicon and Intel · Korean, English, Japanese" data-ja="バージョン 0.2.0 · 3.5MB · macOS 14 以降 · Apple シリコンと Intel の両方に対応 · 한국어・English・日本語">버전 0.2.0 · 3.5MB · macOS 14 이상 · Apple 칩과 Intel 모두 · 한국어·English·日本語</span>
       </div>
     </div>
-    <img src="../img/silvertrace.png" alt="Silver Trace 앱 아이콘" width="256" height="256">
+    <img src="../img/silvertrace.png" alt="Silver Trace 앱 아이콘" data-en-alt="Silver Trace app icon" data-ja-alt="Silver Trace のアプリアイコン" width="256" height="256">
   </div>
 </div>
 
 <section id="looks">
   <div class="wrap">
-    <p class="mono" data-en="Screens">화면</p>
-    <h2 data-en="What it looks like.">이렇게 보입니다.</h2>
+    <p class="mono" data-en="Screens" data-ja="画面">화면</p>
+    <h2 data-en="What it looks like." data-ja="こんな画面です。">이렇게 보입니다.</h2>
     <div class="shots">
       <figure class="shot">
         <figcaption>
-          <p class="mono" data-en="01 · Verdict">01 · 진단</p>
-          <strong data-en="The odds, before the scan.">스캔 전에 가능성부터.</strong>
-          <span data-en="Pick a disk and it shows how likely recovery is, and why.">디스크를 고르면 되찾을 가능성과 그 이유를 먼저 보여 줍니다.</span>
+          <p class="mono" data-en="01 · Verdict" data-ja="01 · 診断">01 · 진단</p>
+          <strong data-en="The odds, before the scan." data-ja="スキャンの前に、まず可能性を。">스캔 전에 가능성부터.</strong>
+          <span data-en="Pick a disk and it shows how likely recovery is, and why." data-ja="ディスクを選ぶと、取り戻せる可能性とその理由を先に表示します。">디스크를 고르면 되찾을 가능성과 그 이유를 먼저 보여 줍니다.</span>
         </figcaption>
         <div class="frame">
           <img class="ko day" src="shots/diagnosis-good-ko.jpg" alt="진단 화면: 되찾을 가능성이 높다는 판정과 그 이유, 진행 순서" width="1560" height="1384" loading="lazy">
           <img class="ko night" src="shots/diagnosis-good-dark-ko.jpg" alt="진단 화면: 되찾을 가능성이 높다는 판정과 그 이유, 진행 순서" width="1560" height="1384" loading="lazy">
-          <img class="en day" src="shots/diagnosis-good-en.jpg" alt="Verdict screen: recovery is likely, with the reasons and the steps ahead" width="1560" height="1384" loading="lazy">
-          <img class="en night" src="shots/diagnosis-good-dark-en.jpg" alt="Verdict screen: recovery is likely, with the reasons and the steps ahead" width="1560" height="1384" loading="lazy">
+          <img class="en day" src="shots/diagnosis-good-en.jpg" alt="Verdict screen: recovery is likely, with the reasons and the steps ahead" data-ja-alt="診断画面：取り戻せる可能性が高いという判定と、その理由、この先の手順" width="1560" height="1384" loading="lazy">
+          <img class="en night" src="shots/diagnosis-good-dark-en.jpg" alt="Verdict screen: recovery is likely, with the reasons and the steps ahead" data-ja-alt="診断画面：取り戻せる可能性が高いという判定と、その理由、この先の手順" width="1560" height="1384" loading="lazy">
         </div>
       </figure>
       <figure class="shot">
         <figcaption>
-          <p class="mono" data-en="02 · Scan">02 · 스캔</p>
-          <strong data-en="You can see the time left.">남은 시간이 보입니다.</strong>
-          <span data-en="It shows how much has been read, the speed and the time left. You can cancel at any time.">읽은 양과 속도, 남은 시간을 보여 줍니다. 언제든 취소할 수 있습니다.</span>
+          <p class="mono" data-en="02 · Scan" data-ja="02 · スキャン">02 · 스캔</p>
+          <strong data-en="You can see the time left." data-ja="残り時間がわかります。">남은 시간이 보입니다.</strong>
+          <span data-en="It shows how much has been read, the speed and the time left. You can cancel at any time." data-ja="読み取り量と速度、残り時間を表示します。いつでもキャンセルできます。">읽은 양과 속도, 남은 시간을 보여 줍니다. 언제든 취소할 수 있습니다.</span>
         </figcaption>
         <div class="frame">
           <img class="ko day" src="shots/scanning-ko.jpg" alt="스캔 중 화면: 진행률 8%, 남은 시간 약 45분, 읽은 양과 속도" width="1560" height="1384" loading="lazy">
           <img class="ko night" src="shots/scanning-dark-ko.jpg" alt="스캔 중 화면: 진행률 8%, 남은 시간 약 45분, 읽은 양과 속도" width="1560" height="1384" loading="lazy">
-          <img class="en day" src="shots/scanning-en.jpg" alt="Scanning screen: 8% complete, about 45 minutes left, amount read and speed" width="1560" height="1384" loading="lazy">
-          <img class="en night" src="shots/scanning-dark-en.jpg" alt="Scanning screen: 8% complete, about 45 minutes left, amount read and speed" width="1560" height="1384" loading="lazy">
+          <img class="en day" src="shots/scanning-en.jpg" alt="Scanning screen: 8% complete, about 45 minutes left, amount read and speed" data-ja-alt="スキャン中の画面：進行率 8%、残り約 45 分、読み取り量と速度" width="1560" height="1384" loading="lazy">
+          <img class="en night" src="shots/scanning-dark-en.jpg" alt="Scanning screen: 8% complete, about 45 minutes left, amount read and speed" data-ja-alt="スキャン中の画面：進行率 8%、残り約 45 分、読み取り量と速度" width="1560" height="1384" loading="lazy">
         </div>
       </figure>
       <figure class="shot">
         <figcaption>
-          <p class="mono" data-en="03 · Results">03 · 결과</p>
-          <strong data-en="Choose what to save.">찾은 파일을 골라 저장합니다.</strong>
-          <span data-en="Filter by kind, check the condition of each file, preview it, then save to a different disk.">종류별로 걸러 보고, 파일마다 상태를 확인하고, 미리 본 뒤 다른 디스크에 저장합니다.</span>
+          <p class="mono" data-en="03 · Results" data-ja="03 · 結果">03 · 결과</p>
+          <strong data-en="Choose what to save." data-ja="見つかったファイルを選んで保存します。">찾은 파일을 골라 저장합니다.</strong>
+          <span data-en="Filter by kind, check the condition of each file, preview it, then save to a different disk." data-ja="種類ごとに絞り込み、ファイルごとに状態を確かめ、プレビューしてから別のディスクに保存します。">종류별로 걸러 보고, 파일마다 상태를 확인하고, 미리 본 뒤 다른 디스크에 저장합니다.</span>
         </figcaption>
         <div class="frame">
           <img class="ko day" src="shots/results-ko.jpg" alt="결과 화면: 찾은 파일 14개의 이름, 원래 위치, 크기, 상태" width="1560" height="1424" loading="lazy">
           <img class="ko night" src="shots/results-dark-ko.jpg" alt="결과 화면: 찾은 파일 14개의 이름, 원래 위치, 크기, 상태" width="1560" height="1424" loading="lazy">
-          <img class="en day" src="shots/results-en.jpg" alt="Results screen: 14 files found, with name, original location, size and status" width="1560" height="1424" loading="lazy">
-          <img class="en night" src="shots/results-dark-en.jpg" alt="Results screen: 14 files found, with name, original location, size and status" width="1560" height="1424" loading="lazy">
+          <img class="en day" src="shots/results-en.jpg" alt="Results screen: 14 files found, with name, original location, size and status" data-ja-alt="結果画面：見つかったファイル 14 個の名前、元の場所、サイズ、状態" width="1560" height="1424" loading="lazy">
+          <img class="en night" src="shots/results-dark-en.jpg" alt="Results screen: 14 files found, with name, original location, size and status" data-ja-alt="結果画面：見つかったファイル 14 個の名前、元の場所、サイズ、状態" width="1560" height="1424" loading="lazy">
         </div>
       </figure>
     </div>
-    <p class="mono note" data-en="The disk and file names in these pictures are examples.">그림 속 디스크와 파일 이름은 예시입니다.</p>
+    <p class="mono note" data-en="The disk and file names in these pictures are examples." data-ja="画像のディスク名とファイル名は例です。">그림 속 디스크와 파일 이름은 예시입니다.</p>
   </div>
 </section>
 
 <section id="does">
   <div class="wrap">
-    <p class="mono" data-en="What it does">하는 일</p>
-    <h2 data-en="It tells you the odds first, then looks.">가능성부터 말하고, 그다음에 찾습니다.</h2>
+    <p class="mono" data-en="What it does" data-ja="できること">하는 일</p>
+    <h2 data-en="It tells you the odds first, then looks." data-ja="まず可能性を伝え、それから探します。">가능성부터 말하고, 그다음에 찾습니다.</h2>
     <ol class="ways">
-      <li><div><strong data-en="The odds come before the scan.">스캔하기 전에 가능성을 알려 줍니다.</strong>
-          <span data-en="It looks at the kind of disk and its format and says whether recovery is likely, partial or unlikely, and why. A scan of a large card can take most of an hour, so you know before you wait.">디스크의 종류와 형식을 보고 되찾을 가능성이 높은지, 일부만 되는지, 어려운지를 이유와 함께 먼저 말합니다. 큰 카드는 스캔에 한 시간 가까이 걸리기도 하니, 기다리기 전에 알 수 있습니다.</span></div></li>
-      <li><div><strong data-en="Names and folders come back too.">이름과 폴더까지 되찾습니다.</strong>
-          <span data-en="On exFAT, FAT32 and NTFS disks, deleted files are found with their original names and folders.">exFAT·FAT32·NTFS 형식의 디스크에서는 지운 파일을 원래 이름과 폴더 그대로 찾습니다.</span></div></li>
-      <li><div><strong data-en="A formatted card is searched by content.">포맷한 카드는 내용으로 찾습니다.</strong>
-          <span data-en="When the names are gone, it recognises files by what is inside them: JPG, PNG, GIF and TIFF pictures, MP4 video, and PDF, DOC and DOCX documents.">이름이 사라진 뒤에도 파일 안의 내용을 보고 알아봅니다. JPG·PNG·GIF·TIFF 사진, MP4 영상, PDF·DOC·DOCX 문서를 찾습니다.</span></div></li>
-      <li><div><strong data-en="It never writes to the disk it scans.">스캔하는 디스크에는 쓰지 않습니다.</strong>
-          <span data-en="The disk is opened read-only, and recovered files can only be saved to a different disk, so what you are trying to get back is not overwritten.">디스크를 읽기 전용으로 열고, 되찾은 파일은 다른 디스크에만 저장할 수 있습니다. 되찾으려는 내용을 덮어쓰지 않기 위해서입니다.</span></div></li>
-      <li><div><strong data-en="Nothing leaves your Mac.">Mac 밖으로 나가는 것이 없습니다.</strong>
-          <span data-en="The app does not use the network. No account, no ads, and it collects no data.">앱은 네트워크를 쓰지 않습니다. 계정도, 광고도, 수집하는 정보도 없습니다.</span></div></li>
+      <li><div><strong data-en="The odds come before the scan." data-ja="スキャンする前に可能性をお知らせします。">스캔하기 전에 가능성을 알려 줍니다.</strong>
+          <span data-en="It looks at the kind of disk and its format and says whether recovery is likely, partial or unlikely, and why. A scan of a large card can take most of an hour, so you know before you wait." data-ja="ディスクの種類と形式を見て、取り戻せる可能性が高いか、一部だけ取り戻せるか、難しいかを、理由とともに先にお伝えします。大きなカードはスキャンに 1 時間近くかかることもあるので、待つ前にわかります。">디스크의 종류와 형식을 보고 되찾을 가능성이 높은지, 일부만 되는지, 어려운지를 이유와 함께 먼저 말합니다. 큰 카드는 스캔에 한 시간 가까이 걸리기도 하니, 기다리기 전에 알 수 있습니다.</span></div></li>
+      <li><div><strong data-en="Names and folders come back too." data-ja="名前とフォルダまで取り戻します。">이름과 폴더까지 되찾습니다.</strong>
+          <span data-en="On exFAT, FAT32 and NTFS disks, deleted files are found with their original names and folders." data-ja="exFAT・FAT32・NTFS 形式のディスクでは、削除したファイルを元の名前とフォルダのまま見つけます。">exFAT·FAT32·NTFS 형식의 디스크에서는 지운 파일을 원래 이름과 폴더 그대로 찾습니다.</span></div></li>
+      <li><div><strong data-en="A formatted card is searched by content." data-ja="フォーマットしたカードは内容で探します。">포맷한 카드는 내용으로 찾습니다.</strong>
+          <span data-en="When the names are gone, it recognises files by what is inside them: JPG, PNG, GIF and TIFF pictures, MP4 video, and PDF, DOC and DOCX documents." data-ja="名前が消えたあとも、ファイルの中身を見て判別します。JPG・PNG・GIF・TIFF の写真、MP4 の動画、PDF・DOC・DOCX の書類を見つけます。">이름이 사라진 뒤에도 파일 안의 내용을 보고 알아봅니다. JPG·PNG·GIF·TIFF 사진, MP4 영상, PDF·DOC·DOCX 문서를 찾습니다.</span></div></li>
+      <li><div><strong data-en="It never writes to the disk it scans." data-ja="スキャンするディスクには書き込みません。">스캔하는 디스크에는 쓰지 않습니다.</strong>
+          <span data-en="The disk is opened read-only, and recovered files can only be saved to a different disk, so what you are trying to get back is not overwritten." data-ja="ディスクは読み取り専用で開き、取り戻したファイルは別のディスクにしか保存できません。取り戻したい内容を上書きしないためです。">디스크를 읽기 전용으로 열고, 되찾은 파일은 다른 디스크에만 저장할 수 있습니다. 되찾으려는 내용을 덮어쓰지 않기 위해서입니다.</span></div></li>
+      <li><div><strong data-en="Nothing leaves your Mac." data-ja="Mac の外に出ていくものはありません。">Mac 밖으로 나가는 것이 없습니다.</strong>
+          <span data-en="The app does not use the network. No account, no ads, and it collects no data." data-ja="アプリはネットワークを使いません。アカウントも、広告も、収集する情報もありません。">앱은 네트워크를 쓰지 않습니다. 계정도, 광고도, 수집하는 정보도 없습니다.</span></div></li>
     </ol>
   </div>
 </section>
 
 <section id="cant">
   <div class="wrap">
-    <p class="mono" data-en="What it cannot do">못 하는 일</p>
-    <h2 data-en="What it cannot do is written down too.">안 되는 것은 안 된다고 적습니다.</h2>
+    <p class="mono" data-en="What it cannot do" data-ja="できないこと">못 하는 일</p>
+    <h2 data-en="What it cannot do is written down too." data-ja="できないことは、できないと書きます。">안 되는 것은 안&nbsp;된다고 적습니다.</h2>
     <ul class="cant">
-      <li><div><strong data-en="It does not scan the Mac's built-in disk.">Mac의 내장 디스크는 스캔하지 않습니다.</strong>
-          <span data-en="A Mac's built-in SSD clears the space as soon as a file is deleted, so nothing is left to find. This is true of every recovery program. The app points you to Time Machine, iCloud and the Trash.">Mac의 내장 SSD는 파일을 지우면 그 공간을 곧바로 비워서 남는 것이 없습니다. 어떤 복구 프로그램이든 마찬가지입니다. 앱은 대신 Time Machine, iCloud, 휴지통을 확인하도록 안내합니다.</span></div></li>
-      <li><div><strong data-en="An external SSD may already be empty.">외장 SSD는 이미 비워졌을 수 있습니다.</strong>
-          <span data-en="If the drive cleared the deleted space on its own (TRIM), the contents are gone.">SSD가 지운 공간을 스스로 비웠다면(TRIM) 내용이 남아 있지 않습니다.</span></div></li>
-      <li><div><strong data-en="Overwritten files cannot be brought back.">덮어쓴 파일은 되찾지 못합니다.</strong>
-          <span data-en="If new files were saved after the deletion, the old contents may be gone. Stop using the card as soon as you notice.">지운 뒤에 새 파일을 저장했다면 그 자리의 내용은 사라졌을 수 있습니다. 알아챈 즉시 그 카드를 쓰지 않는 것이 가장 좋습니다.</span></div></li>
-      <li><div><strong data-en="Mac-formatted and GPT disks: content only.">Mac 형식과 GPT 방식 디스크는 내용으로만 찾습니다.</strong>
-          <span data-en="On APFS, Mac OS Extended and GPT-partitioned disks it finds files by content, without names or folders.">APFS·Mac OS 확장 형식이나 GPT 방식으로 나뉜 디스크에서는 이름과 폴더 없이 내용으로만 찾습니다.</span></div></li>
-      <li><div><strong data-en="Files found by content may be incomplete.">내용으로 찾은 파일은 온전하지 않을 수 있습니다.</strong>
-          <span data-en="A file that was stored in several separate pieces may come back damaged. The app marks the files it is unsure about.">여러 조각으로 나뉘어 저장되어 있던 파일은 손상된 채로 나올 수 있습니다. 앱은 확신하지 못하는 파일에 표시를 합니다.</span></div></li>
-      <li><div><strong data-en="Encrypted disks cannot be read.">암호화된 디스크는 읽지 못합니다.</strong>
-          <span data-en="Disks locked with FileVault or BitLocker, and compressed or encrypted files on NTFS, are not supported.">FileVault나 BitLocker로 잠긴 디스크, NTFS에서 압축하거나 암호화한 파일은 지원하지 않습니다.</span></div></li>
-      <li><div><strong data-en="It is still an early version.">아직 초기 버전입니다.</strong>
-          <span data-en="English and Japanese were added in 0.2.0, and the Japanese has not been checked by a native speaker. If a phrase reads oddly or something goes wrong, please write to the address below.">영어와 일본어 화면은 0.2.0에서 처음 들어갔고, 일본어는 원어민 검수를 받지 않았습니다. 어색한 표현이나 문제가 있으면 아래 주소로 알려 주세요.</span></div></li>
+      <li><div><strong data-en="It does not scan the Mac's built-in disk." data-ja="Mac の内蔵ディスクはスキャンしません。">Mac의 내장 디스크는 스캔하지 않습니다.</strong>
+          <span data-en="A Mac's built-in SSD clears the space as soon as a file is deleted, so nothing is left to find. This is true of every recovery program. The app points you to Time Machine, iCloud and the Trash." data-ja="Mac の内蔵 SSD は、ファイルを削除するとその領域をすぐに消去するため、何も残りません。どの復元ソフトでも同じです。アプリは代わりに、Time Machine、iCloud、ゴミ箱を確かめるよう案内します。">Mac의 내장 SSD는 파일을 지우면 그 공간을 곧바로 비워서 남는 것이 없습니다. 어떤 복구 프로그램이든 마찬가지입니다. 앱은 대신 Time Machine, iCloud, 휴지통을 확인하도록 안내합니다.</span></div></li>
+      <li><div><strong data-en="An external SSD may already be empty." data-ja="外付け SSD は、すでに消去されていることがあります。">외장 SSD는 이미 비워졌을 수 있습니다.</strong>
+          <span data-en="If the drive cleared the deleted space on its own (TRIM), the contents are gone." data-ja="SSD が削除した領域を自動的に消去していれば（TRIM）、内容は残っていません。">SSD가 지운 공간을 스스로 비웠다면(TRIM) 내용이 남아 있지 않습니다.</span></div></li>
+      <li><div><strong data-en="Overwritten files cannot be brought back." data-ja="上書きされたファイルは取り戻せません。">덮어쓴 파일은 되찾지 못합니다.</strong>
+          <span data-en="If new files were saved after the deletion, the old contents may be gone. Stop using the card as soon as you notice." data-ja="削除したあとに新しいファイルを保存した場合、その場所の内容は消えている可能性があります。気づいたらすぐに、そのカードを使うのをやめるのがいちばんです。">지운 뒤에 새 파일을 저장했다면 그 자리의 내용은 사라졌을 수 있습니다. 알아챈 즉시 그 카드를 쓰지 않는 것이 가장 좋습니다.</span></div></li>
+      <li><div><strong data-en="Mac-formatted and GPT disks: content only." data-ja="Mac 形式と GPT 方式のディスクは、内容でしか探せません。">Mac 형식과 GPT 방식 디스크는 내용으로만 찾습니다.</strong>
+          <span data-en="On APFS, Mac OS Extended and GPT-partitioned disks it finds files by content, without names or folders." data-ja="APFS・Mac OS 拡張形式のディスクや、GPT 方式でパーティション分割されたディスクでは、名前とフォルダなしに内容だけで探します。">APFS·Mac OS 확장 형식이나 GPT 방식으로 나뉜 디스크에서는 이름과 폴더 없이 내용으로만 찾습니다.</span></div></li>
+      <li><div><strong data-en="Files found by content may be incomplete." data-ja="内容で見つけたファイルは、完全でないことがあります。">내용으로 찾은 파일은 온전하지 않을 수 있습니다.</strong>
+          <span data-en="A file that was stored in several separate pieces may come back damaged. The app marks the files it is unsure about." data-ja="いくつもの断片に分かれて保存されていたファイルは、破損した状態で出てくることがあります。アプリは確信が持てないファイルに印を付けます。">여러 조각으로 나뉘어 저장되어 있던 파일은 손상된 채로 나올 수 있습니다. 앱은 확신하지 못하는 파일에 표시를 합니다.</span></div></li>
+      <li><div><strong data-en="Encrypted disks cannot be read." data-ja="暗号化されたディスクは読み取れません。">암호화된 디스크는 읽지 못합니다.</strong>
+          <span data-en="Disks locked with FileVault or BitLocker, and compressed or encrypted files on NTFS, are not supported." data-ja="FileVault や BitLocker でロックされたディスク、NTFS で圧縮または暗号化されたファイルには対応していません。">FileVault나 BitLocker로 잠긴 디스크, NTFS에서 압축하거나 암호화한 파일은 지원하지 않습니다.</span></div></li>
+      <li><div><strong data-en="It is still an early version." data-ja="まだ初期のバージョンです。">아직 초기 버전입니다.</strong>
+          <span data-en="English and Japanese were added in 0.2.0, and the Japanese has not been checked by a native speaker. If a phrase reads oddly or something goes wrong, please write to the address below." data-ja="英語と日本語の画面は 0.2.0 で初めて加わり、日本語はネイティブスピーカーのチェックを受けていません。不自然な表現や問題があれば、下のアドレスまでお知らせください。">영어와 일본어 화면은 0.2.0에서 처음 들어갔고, 일본어는 원어민 검수를 받지 않았습니다. 어색한 표현이나 문제가 있으면 아래 주소로 알려 주세요.</span></div></li>
     </ul>
   </div>
 </section>
 
 <section id="start">
   <div class="wrap">
-    <p class="mono" data-en="Getting started">시작하기</p>
-    <h2 data-en="Three steps.">세 단계면 됩니다.</h2>
+    <p class="mono" data-en="Getting started" data-ja="はじめかた">시작하기</p>
+    <h2 data-en="Three steps." data-ja="3 つのステップで済みます。">세 단계면 됩니다.</h2>
     <ol class="steps">
-      <li><strong data-en="Install">설치</strong>
-          <span data-en="Open the downloaded file and drag Silver Trace into the Applications folder.">내려받은 파일을 열고 Silver Trace를 응용 프로그램 폴더로 끌어 넣습니다.</span></li>
-      <li><strong data-en="Connect">연결</strong>
-          <span data-en="Plug in the card or drive. Do not save anything new to it.">카드나 디스크를 꽂습니다. 그 디스크에는 새로 아무것도 저장하지 마세요.</span></li>
-      <li><strong data-en="Scan and save">스캔과 저장</strong>
-          <span data-en="Pick the disk, read the verdict, scan, then save what you want to a different disk.">디스크를 고르고 진단을 본 뒤 스캔하고, 되찾을 파일을 다른 디스크에 저장합니다.</span></li>
+      <li><strong data-en="Install" data-ja="インストール">설치</strong>
+          <span data-en="Open the downloaded file and drag Silver Trace into the Applications folder." data-ja="ダウンロードしたファイルを開き、Silver Trace を「アプリケーション」フォルダにドラッグします。">내려받은 파일을 열고 Silver Trace를 응용 프로그램 폴더로 끌어 넣습니다.</span></li>
+      <li><strong data-en="Connect" data-ja="接続">연결</strong>
+          <span data-en="Plug in the card or drive. Do not save anything new to it." data-ja="カードやディスクを接続します。そのディスクには、新しく何も保存しないでください。">카드나 디스크를 꽂습니다. 그 디스크에는 새로 아무것도 저장하지 마세요.</span></li>
+      <li><strong data-en="Scan and save" data-ja="スキャンと保存">스캔과 저장</strong>
+          <span data-en="Pick the disk, read the verdict, scan, then save what you want to a different disk." data-ja="ディスクを選んで診断を確かめてからスキャンし、取り戻したいファイルを別のディスクに保存します。">디스크를 고르고 진단을 본 뒤 스캔하고, 되찾을 파일을 다른 디스크에 저장합니다.</span></li>
     </ol>
-    <p class="after" data-en="When a scan starts, macOS asks for your administrator password. Reading a disk directly needs that permission; the password goes to macOS, not to the app.">스캔을 시작하면 macOS가 관리자 암호를 묻습니다. 디스크를 직접 읽으려면 이 허락이 필요하기 때문이며, 암호는 앱이 아니라 macOS가 받습니다.</p>
+    <p class="after" data-en="When a scan starts, macOS asks for your administrator password. Reading a disk directly needs that permission; the password goes to macOS, not to the app." data-ja="スキャンを始めると、macOS が管理者パスワードを求めます。ディスクを直接読み取るにはこの許可が必要なためで、パスワードを受け取るのはアプリではなく macOS です。">스캔을 시작하면 macOS가 관리자 암호를 묻습니다. 디스크를 직접 읽으려면 이 허락이 필요하기 때문이며, 암호는 앱이 아니라 macOS가 받습니다.</p>
   </div>
 </section>
 
 <section id="name">
   <div class="wrap">
-    <p class="mono" data-en="The name">이름</p>
-    <h2 data-en="Named after my first daughter.">이름은 첫째 딸에게서 왔습니다.</h2>
+    <p class="mono" data-en="The name" data-ja="名前の由来">이름</p>
+    <h2 data-en="Named after my first daughter." data-ja="名前は、長女からもらいました。">이름은 첫째 딸에게서 왔습니다.</h2>
     <div class="origin">
-      <p class="glyph" aria-hidden="true">銀影<small data-en="silver · shadow">은빛 · 그림자</small></p>
+      <p class="glyph" aria-hidden="true">銀影<small data-en="silver · shadow" data-ja="銀色 · 影">은빛 · 그림자</small></p>
       <div class="story">
-        <p data-en="My first daughter is called Eunyoung. Write her name as the characters 銀影 and it reads &ldquo;silver shadow&rdquo;, which is close to what this app does.">첫째 딸의 이름은 은영입니다. 그 이름을 한자 銀影, &lsquo;은빛 그림자&rsquo;로 읽어 보면 이 앱이 하는 일과 닮아 있습니다.</p>
-        <p data-en="A deleted file leaves a faint shadow on the disk. Silver Trace follows that silver trace and brings back the photos and documents you thought were gone.">파일을 지워도 디스크에는 희미한 그림자처럼 흔적이 남습니다. Silver Trace는 그 은빛 흔적을 따라가, 사라진 줄 알았던 사진과 문서를 다시 데려옵니다.</p>
+        <p data-en="My first daughter is called Eunyoung. Write her name as the characters 銀影 and it reads &ldquo;silver shadow&rdquo;, which is close to what this app does." data-ja="長女の名前はウニョン（은영）です。その名前を漢字の「銀影」、つまり「銀色の影」として読んでみると、このアプリがすることとよく似ています。">첫째 딸의 이름은 은영입니다. 그 이름을 한자 銀影, &lsquo;은빛 그림자&rsquo;로 읽어 보면 이 앱이 하는 일과 닮아 있습니다.</p>
+        <p data-en="A deleted file leaves a faint shadow on the disk. Silver Trace follows that silver trace and brings back the photos and documents you thought were gone." data-ja="ファイルを削除しても、ディスクにはかすかな影のように痕跡が残ります。Silver Trace はその銀色の痕跡をたどり、消えたと思っていた写真や書類を連れ戻します。">파일을 지워도 디스크에는 희미한 그림자처럼 흔적이 남습니다. Silver Trace는 그 은빛 흔적을 따라가, 사라진 줄 알았던 사진과 문서를 다시 데려옵니다.</p>
       </div>
     </div>
   </div>
@@ -280,8 +276,8 @@
 
 <section id="hello" class="hello">
   <div class="wrap">
-    <p class="mono" data-en="Contact">연락</p>
-    <h2 data-en="Found a bug, or want a feature?">고칠 곳이나 바라는 기능이 있나요?</h2>
+    <p class="mono" data-en="Contact" data-ja="お問い合わせ">연락</p>
+    <h2 data-en="Found a bug, or want a feature?" data-ja="直してほしいところや、ほしい機能はありますか？">고칠 곳이나 바라는 기능이 있나요?</h2>
     <a class="mail" href="mailto:support@taebonglabs.com">support@taebonglabs.com</a>
   </div>
 </section>
@@ -290,28 +286,10 @@
 <footer>
   <div class="wrap">
     <p>© 2026 Taebong Labs (태봉랩스)</p>
-    <p><a href="../" data-en="All apps">다른 앱 보기</a></p>
-    <p data-en="Mac, macOS, FileVault, Time Machine and iCloud are trademarks of Apple Inc. BitLocker is a trademark of Microsoft.">Mac, macOS, FileVault, Time Machine, iCloud는 Apple Inc.의 상표이고, BitLocker는 Microsoft의 상표입니다.</p>
+    <p><a href="../" data-en="All apps" data-ja="ほかのアプリを見る">다른 앱 보기</a></p>
+    <p data-en="Mac, macOS, FileVault, Time Machine and iCloud are trademarks of Apple Inc. BitLocker is a trademark of Microsoft." data-ja="Mac、macOS、FileVault、Time Machine、iCloud は Apple Inc. の商標です。BitLocker は Microsoft の商標です。">Mac, macOS, FileVault, Time Machine, iCloud는 Apple Inc.의 상표이고, BitLocker는 Microsoft의 상표입니다.</p>
   </div>
 </footer>
 
-<script>
-(function () {
-  var root = document.documentElement;
-  var langBtn = document.getElementById('lang');
-  langBtn.addEventListener('click', function () {
-    var en = root.lang !== 'en';
-    root.lang = en ? 'en' : 'ko';
-    var nodes = document.querySelectorAll('[data-en]');
-    for (var i = 0; i < nodes.length; i++) {
-      var el = nodes[i];
-      if (el.getAttribute('data-ko') === null) el.setAttribute('data-ko', el.innerHTML);
-      el.innerHTML = en ? el.getAttribute('data-en') : el.getAttribute('data-ko');
-    }
-    langBtn.textContent = en ? '한국어' : 'EN';
-    langBtn.setAttribute('aria-label', en ? '한국어로 보기' : 'Switch to English');
-  });
-})();
-</script>
 </body>
 </html>

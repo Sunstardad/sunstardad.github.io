@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이지바이블 EzBible – 성경 쉬운 풀이·듣기</title>
-<meta name="description" content="이지바이블(EzBible)은 성경 66권을 한 절씩, 모든 절 아래 쉬운 풀이와 함께 읽고 듣는 아이폰·아이패드 앱입니다. 개역한글 본문 그대로, 영어 BSB도 나란히. 광고 없는 무료 앱. 문의와 자주 묻는 질문도 여기 있습니다.">
+<title data-en="EzBible – the Bible, explained simply and read aloud" data-ja="EzBible – やさしい解説と朗読で読む聖書">이지바이블 EzBible – 성경 쉬운 풀이·듣기</title>
+<meta name="description" data-en-content="EzBible is an iPhone and iPad app for reading and listening to all 66 books of the Bible one verse at a time, with a plain explanation under every verse. The Berean Standard Bible, with the Korean text side by side. Free with no ads." data-ja-content="EzBible は、聖書66巻を一節ずつ、すべての節の下のやさしい解説と一緒に読み、聞ける iPhone・iPad アプリです。英語の Berean Standard Bible と韓国語の本文を並べて読めます。広告なしの無料アプリです。" content="이지바이블(EzBible)은 성경 66권을 한 절씩, 모든 절 아래 쉬운 풀이와 함께 읽고 듣는 아이폰·아이패드 앱입니다. 개역한글 본문 그대로, 영어 BSB도 나란히. 광고 없는 무료 앱. 문의와 자주 묻는 질문도 여기 있습니다.">
 <link rel="canonical" href="https://taebonglabs.com/ezbible/">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="이지바이블 EzBible – 성경을 쇼츠처럼 쉽게">
-<meta property="og:description" content="성경 66권 31,102절, 모든 절에 쉬운 풀이와 듣기. 개역한글 그대로, 영어 BSB도 나란히. 아이폰·아이패드, 광고 없는 무료 앱.">
+<meta property="og:title" data-en-content="EzBible – the Bible, as easy as short videos" data-ja-content="EzBible – 聖書を、ショート動画のように手軽に" content="이지바이블 EzBible – 성경을 쇼츠처럼 쉽게">
+<meta property="og:description" data-en-content="All 66 books and 31,102 verses, each with a plain explanation and read aloud. The Berean Standard Bible, with the Korean text side by side. iPhone and iPad, free with no ads." data-ja-content="聖書66巻31,102節、すべての節にやさしい解説と朗読。英語の BSB と韓国語の本文を並べて。iPhone・iPad、広告なしの無料アプリ。" content="성경 66권 31,102절, 모든 절에 쉬운 풀이와 듣기. 개역한글 그대로, 영어 BSB도 나란히. 아이폰·아이패드, 광고 없는 무료 앱.">
 <meta property="og:url" content="https://taebonglabs.com/ezbible/">
 <meta property="og:image" content="https://taebonglabs.com/ezbible/icon.png">
+<link rel="stylesheet" href="/assets/lang-dial.css">
+<script src="/assets/lang-dial.js"></script>
 <style>
   :root {
     --bg: #fbf7f0; --bg2: #f3eadc; --paper: #fffdf9;
@@ -35,22 +37,17 @@
   a { color: inherit; }
   .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
-  html:not([lang="en"]) .en, html[lang="en"] .ko { display: none; }
+  html:not([lang="en"]):not([lang="ja"]) .en, html[lang="en"] .ko, html[lang="ja"] .ko { display: none; }
 
   .bar .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 22px; padding-bottom: 22px; }
   .mark { font-family: var(--mono); font-size: 13px; letter-spacing: .32em; text-decoration: none; }
   .mark b { color: var(--gold-ink); font-weight: 400; }
-  .tools button { font: 12px var(--mono); letter-spacing: .1em; color: var(--ink); background: transparent;
-                  border: 1px solid var(--line); border-radius: 999px; height: 34px; min-width: 34px; padding: 0 12px; cursor: pointer; }
-  .tools button:hover { border-color: var(--accent); color: var(--accent); }
 
   /* ---------- top ---------- */
   /* The top is the app icon grown to the width of the page: its deep blue ground, its white boat, its gilt line. */
   .bar { position: absolute; left: 0; right: 0; top: 0; z-index: 2; }
-  .bar .mark, .bar .tools button { color: #fff; }
+  .bar .mark { color: #fff; }
   .bar .mark b { color: #ffe9a6; }
-  .bar .tools button { border-color: rgba(255, 255, 255, .45); }
-  .bar .tools button:hover { border-color: #fff; color: #fff; }
   .top { padding: 118px 0 96px; position: relative; overflow: hidden; color: #fff;
          background: radial-gradient(900px 620px at 8% -8%, rgba(126, 174, 255, .5), rgba(126, 174, 255, 0) 70%),
                      linear-gradient(180deg, #2260e8, #07279a); }
@@ -154,86 +151,91 @@
     .help { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .soon i { animation: none; } }
+
+  /* language dial: under the header, on the blue */
+  .top { padding-top: 80px; }
+  .top .ld-row { display: block; margin-bottom: 40px; }
+  #lang-dial { --ld-panel-1: rgba(10, 36, 128, .6); --ld-panel-2: rgba(4, 22, 92, .75); --ld-line: rgba(255, 255, 255, .25);
+               --ld-muted: rgba(255, 255, 255, .78); --ld-accent: #ffe9a6; }
+  @media (max-width: 820px) { .top .ld-row { margin-bottom: 28px; } }
 </style>
 </head>
 <body>
 
 <header class="bar">
   <div class="wrap">
-    <a class="mark" href="../" aria-label="태봉랩스 첫 화면으로">TAEBONG<b>✦</b>LABS</a>
-    <div class="tools">
-      <button type="button" id="lang" aria-label="Switch to English">EN</button>
-    </div>
+    <a class="mark" href="../" aria-label="태봉랩스 첫 화면으로" data-en-aria-label="Taebong Labs home" data-ja-aria-label="Taebong Labs のホーム">TAEBONG<b>✦</b>LABS</a>
   </div>
 </header>
 
 <main>
 <div class="top">
+  <div class="wrap ld-row"><div id="lang-dial" class="ld" data-static=".top > .wrap:not(.ld-row), main > section"></div></div>
   <div class="wrap">
     <div>
-      <p class="mono" data-en="N° 003 · iPhone · iPad">N° 003 · 아이폰 · 아이패드</p>
+      <p class="mono" data-en="N° 003 · iPhone · iPad" data-ja="N° 003 · iPhone · iPad">N° 003 · 아이폰 · 아이패드</p>
       <div class="name">
-        <img src="icon.png" alt="이지바이블 앱 아이콘" width="96" height="96">
-        <h1 data-en="EzBible">이지바이블</h1>
+        <img src="icon.png" alt="이지바이블 앱 아이콘" data-en-alt="EzBible app icon" data-ja-alt="EzBible のアプリアイコン" width="96" height="96">
+        <h1 data-en="EzBible" data-ja="EzBible">이지바이블</h1>
       </div>
-      <p class="say" data-en="The Bible, as easy as short videos.">성경을 쇼츠처럼 쉽게.</p>
-      <p class="lead" data-en="Swipe up for the next verse. All 66 books, one verse per screen, with a plain explanation under every verse, and every verse read aloud. The Berean Standard Bible, with the Korean text one tap away.">위로 넘기면 다음 절. 성경 66권을 한 화면에 한 절씩, 모든 절 아래 쉬운 풀이와 함께 읽고 듣습니다. 개역한글 본문은 글자 하나 바꾸지 않고, 영어 성경(BSB)도 바로 옆에.</p>
+      <p class="say" data-en="The Bible, as easy as short videos." data-ja="聖書を、ショート動画のように手軽に。">성경을 쇼츠처럼 쉽게.</p>
+      <p class="lead" data-en="Swipe up for the next verse. All 66 books, one verse per screen, with a plain explanation under every verse, and every verse read aloud. The Berean Standard Bible, with the Korean text one tap away." data-ja="上にスワイプすると次の節へ。聖書66巻を1画面に1節ずつ、すべての節の下にあるやさしい解説と一緒に読み、聞けます。韓国語の改訳ハングル版の本文は一字も変えずに、英語の聖書（BSB）もすぐ隣に。">위로 넘기면 다음 절. 성경 66권을 한 화면에 한 절씩, 모든 절 아래 쉬운 풀이와 함께 읽고 듣습니다. 개역한글 본문은 글자 하나 바꾸지 않고, 영어 성경(BSB)도 바로 옆에.</p>
       <div class="get">
-        <a class="soon" href="https://apps.apple.com/app/id6842729838" data-en="Download on the App Store">App Store에서 받기</a>
-        <span class="mono" data-en="Free · no ads, no sign-up · iOS 26.4 or later · Korean, English">무료 · 광고·가입 없음 · iOS 26.4 이상 · 한국어·영어</span>
+        <a class="soon" href="https://apps.apple.com/app/id6842729838" data-en="Download on the App Store" data-ja="App Store で入手">App Store에서 받기</a>
+        <span class="mono" data-en="Free · no ads, no sign-up · iOS 26.4 or later · Korean, English" data-ja="無料 · 広告・登録なし · iOS 26.4 以降 · 韓国語・英語">무료 · 광고·가입 없음 · iOS 26.4 이상 · 한국어·영어</span>
       </div>
     </div>
     <div class="stage"><div class="phone">
       <img class="ko" src="shots/verse-ko.jpg" alt="읽기 화면: 요한복음 3:16 개역한글 본문과 영어, 그 아래 쉬운 풀이와 견해 정리" width="720" height="1565">
-      <img class="en" src="shots/verse-en.jpg" alt="Reading screen: John 3:16 with its plain explanation and where views differ" width="720" height="1565">
+      <img class="en" src="shots/verse-en.jpg" alt="Reading screen: John 3:16 with its plain explanation and where views differ" data-ja-alt="読む画面：ヨハネによる福音書 3:16 と、そのやさしい解説、見解の違い" width="720" height="1565">
     </div></div>
   </div>
 </div>
 
 <section id="looks">
   <div class="wrap">
-    <p class="mono" data-en="Screens">화면</p>
-    <h2 data-en="Read a little, every day.">날마다 조금씩, 한 절씩.</h2>
+    <p class="mono" data-en="Screens" data-ja="画面">화면</p>
+    <h2 data-en="Read a little, every day." data-ja="毎日少しずつ、一節ずつ。">날마다 조금씩, 한 절씩.</h2>
     <div class="strip">
       <figure>
         <div class="phone">
           <img class="ko" src="shots/listen-ko.jpg" alt="읽기 화면: 요한복음 1:1을 이어 듣는 중, 아래에 쉬운 풀이와 원어 낱말" width="720" height="1565" loading="lazy">
-          <img class="en" src="shots/listen-en.jpg" alt="Reading screen: John 1:1 being read aloud" width="720" height="1565" loading="lazy">
+          <img class="en" src="shots/listen-en.jpg" alt="Reading screen: John 1:1 being read aloud" data-ja-alt="読む画面：ヨハネによる福音書 1:1 を読み上げているところ" width="720" height="1565" loading="lazy">
         </div>
-        <figcaption><strong data-en="Listen">듣기</strong>
-          <span data-en="Every verse read aloud, one after another.">모든 절을 이어서 읽어 줍니다.</span></figcaption>
+        <figcaption><strong data-en="Listen" data-ja="聞く">듣기</strong>
+          <span data-en="Every verse read aloud, one after another." data-ja="すべての節を続けて読み上げます。">모든 절을 이어서 읽어 줍니다.</span></figcaption>
       </figure>
       <figure>
         <div class="phone">
           <img class="ko" src="shots/today-ko.jpg" alt="오늘 화면: 이어 읽기, 오늘 읽을 곳, 오늘의 한 절" width="720" height="1565" loading="lazy">
-          <img class="en" src="shots/today-en.jpg" alt="Today screen: continue reading, today's reading and the verse of the day" width="720" height="1565" loading="lazy">
+          <img class="en" src="shots/today-en.jpg" alt="Today screen: continue reading, today's reading and the verse of the day" data-ja-alt="今日の画面：続きから読む、今日読む箇所、今日の一節" width="720" height="1565" loading="lazy">
         </div>
-        <figcaption><strong data-en="Today">오늘</strong>
-          <span data-en="Continue where you left off, today's reading plan and the verse of the day.">이어 읽기와 오늘 읽을 곳, 오늘의 한 절.</span></figcaption>
+        <figcaption><strong data-en="Today" data-ja="今日">오늘</strong>
+          <span data-en="Continue where you left off, today's reading plan and the verse of the day." data-ja="続きから読む、今日読む箇所、今日の一節。">이어 읽기와 오늘 읽을 곳, 오늘의 한 절.</span></figcaption>
       </figure>
       <figure>
         <div class="phone">
           <img class="ko" src="shots/meditate-ko.jpg" alt="묵상 화면: 오늘의 기도문과 관련 구절" width="720" height="1565" loading="lazy">
-          <img class="en" src="shots/meditate-en.jpg" alt="Meditate screen: today's prayer with a related verse" width="720" height="1565" loading="lazy">
+          <img class="en" src="shots/meditate-en.jpg" alt="Meditate screen: today's prayer with a related verse" data-ja-alt="黙想の画面：今日の祈りと関連する聖句" width="720" height="1565" loading="lazy">
         </div>
-        <figcaption><strong data-en="Meditate">묵상</strong>
-          <span data-en="A prayer for today for workers, parents or children, with quiet music.">직장인·부모·자녀를 위한 오늘의 기도문과 조용한 음악.</span></figcaption>
+        <figcaption><strong data-en="Meditate" data-ja="黙想">묵상</strong>
+          <span data-en="A prayer for today for workers, parents or children, with quiet music." data-ja="働く人・親・子どものための今日の祈りと、静かな音楽。">직장인·부모·자녀를 위한 오늘의 기도문과 조용한 음악.</span></figcaption>
       </figure>
       <figure>
         <div class="phone">
           <img class="ko" src="shots/library-ko.jpg" alt="내 서재 화면: 저장한 구절, 색칠한 구절, 메모, 단어장, 기도일기" width="720" height="1565" loading="lazy">
-          <img class="en" src="shots/library-en.jpg" alt="My Library screen: saved verses, highlights, notes, word list and prayer journal" width="720" height="1565" loading="lazy">
+          <img class="en" src="shots/library-en.jpg" alt="My Library screen: saved verses, highlights, notes, word list and prayer journal" data-ja-alt="マイライブラリの画面：保存した聖句、ハイライト、メモ、単語帳、祈りの日記" width="720" height="1565" loading="lazy">
         </div>
-        <figcaption><strong data-en="My Library">내 서재</strong>
-          <span data-en="Saved verses, highlights, notes, a word list and a prayer journal.">저장한 구절, 색칠, 메모, 단어장, 기도일기.</span></figcaption>
+        <figcaption><strong data-en="My Library" data-ja="マイライブラリ">내 서재</strong>
+          <span data-en="Saved verses, highlights, notes, a word list and a prayer journal." data-ja="保存した聖句、ハイライト、メモ、単語帳、祈りの日記。">저장한 구절, 색칠, 메모, 단어장, 기도일기.</span></figcaption>
       </figure>
       <figure>
         <div class="phone">
           <img class="ko" src="shots/bible-ko.jpg" alt="성경 화면: 신약 책들이 묶음별 색으로 놓인 66권 지도" width="720" height="1565" loading="lazy">
-          <img class="en" src="shots/bible-en.jpg" alt="Bible screen: the books of the New Testament, coloured by group" width="720" height="1565" loading="lazy">
+          <img class="en" src="shots/bible-en.jpg" alt="Bible screen: the books of the New Testament, coloured by group" data-ja-alt="聖書の画面：グループごとに色分けされた新約聖書の書" width="720" height="1565" loading="lazy">
         </div>
-        <figcaption><strong data-en="All 66 books">66권 지도</strong>
-          <span data-en="See at a glance how far you have read.">어디까지 읽었는지 한눈에.</span></figcaption>
+        <figcaption><strong data-en="All 66 books" data-ja="66巻マップ">66권 지도</strong>
+          <span data-en="See at a glance how far you have read." data-ja="どこまで読んだか、ひと目でわかります。">어디까지 읽었는지 한눈에.</span></figcaption>
       </figure>
     </div>
   </div>
@@ -241,101 +243,101 @@
 
 <section id="duo">
   <div class="wrap">
-    <p class="mono" data-en="iPhone Duo · iPad">아이폰 듀오 · 아이패드</p>
-    <h2 data-en="Unfold it, and it reads like a book.">펼치면 책처럼 두 쪽.</h2>
+    <p class="mono" data-en="iPhone Duo · iPad" data-ja="iPhone Duo · iPad">아이폰 듀오 · 아이패드</p>
+    <h2 data-en="Unfold it, and it reads like a book." data-ja="開けば、本のように見開きで。">펼치면 책처럼 두 쪽.</h2>
     <div class="wide">
       <img class="ko" src="shots/duo-ko.jpg" alt="펼친 아이폰 듀오: 요한복음 1:1과 1:2가 두 쪽으로 나란히, 1절을 읽어 주는 중" width="1400" height="1075" loading="lazy">
-      <img class="en" src="shots/duo-en.jpg" alt="Unfolded iPhone Duo: John 1:1 and 1:2 on facing pages, verse 1 being read aloud" width="1400" height="1075" loading="lazy">
+      <img class="en" src="shots/duo-en.jpg" alt="Unfolded iPhone Duo: John 1:1 and 1:2 on facing pages, verse 1 being read aloud" data-ja-alt="開いた iPhone Duo：ヨハネによる福音書 1:1 と 1:2 が見開きで並び、1節を読み上げているところ" width="1400" height="1075" loading="lazy">
     </div>
-    <p class="after" data-en="Unfold an iPhone Duo, or turn an iPad sideways, and two verses sit side by side like facing pages. Turn them like a book, or swipe up as before.">아이폰 듀오를 펼치거나 아이패드를 가로로 놓으면 두 절이 책의 양쪽 면처럼 나란히 놓입니다. 책장처럼 넘겨도 되고, 위로 넘겨도 됩니다.</p>
+    <p class="after" data-en="Unfold an iPhone Duo, or turn an iPad sideways, and two verses sit side by side like facing pages. Turn them like a book, or swipe up as before." data-ja="iPhone Duo を開くか、iPad を横向きにすると、2つの節が本の見開きのように並びます。本のページのようにめくっても、上にスワイプしてもかまいません。">아이폰 듀오를 펼치거나 아이패드를 가로로 놓으면 두 절이 책의 양쪽 면처럼 나란히 놓입니다. 책장처럼 넘겨도 되고, 위로 넘겨도 됩니다.</p>
   </div>
 </section>
 
 <section id="does">
   <div class="wrap">
-    <p class="mono" data-en="What it does">하는 일</p>
-    <h2 data-en="Every verse, explained and read aloud.">모든 절에 쉬운 풀이와 목소리.</h2>
+    <p class="mono" data-en="What it does" data-ja="できること">하는 일</p>
+    <h2 data-en="Every verse, explained and read aloud." data-ja="すべての節に、やさしい解説と朗読を。">모든 절에 쉬운 풀이와 목소리.</h2>
     <figure class="verse">
       <blockquote><span class="ko">하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 저를 믿는 자마다 멸망치 않고 영생을 얻게 하려 하심이니라</span><span class="en">For God so loved the world that He gave His one and only Son, that everyone who believes in Him shall not perish but have eternal life.</span>
-        <cite class="mono" data-en="John 3:16 · Berean Standard Bible">요한복음 3:16 · 개역한글</cite></blockquote>
+        <cite class="mono" data-en="John 3:16 · Berean Standard Bible" data-ja="ヨハネによる福音書 3:16 · Berean Standard Bible">요한복음 3:16 · 개역한글</cite></blockquote>
       <p class="ez ko"><b>쉬운 풀이</b>하나님은 세상을 이렇게까지 사랑하셔서 하나뿐인 아들을 주셨어요. 그 아들을 믿는 사람은 누구나 멸망하지 않고 영원한 생명을 얻게 하시려는 거예요.</p>
       <p class="ez en"><b>Easy Explanation</b>This verse is known for putting the message of the whole Bible into one sentence. God's love is so great that He gave even His most precious Son.</p>
     </figure>
     <ol class="ways">
-      <li><div><strong data-en="One verse per screen.">한 화면에 한 절.</strong>
-          <span data-en="All 66 books and 31,102 verses. The English text is the Berean Standard Bible; one tap shows the same verse in the Korean Revised Version (1961). Unfold an iPhone Duo, or turn an iPad sideways, and the Bible opens as two facing pages.">66권 31,102절을 한 절씩 넘기며 읽습니다. 한국어는 대한성서공회 개역한글판(1961)을 글자 그대로, 영어는 Berean Standard Bible(BSB)입니다. 아이폰 듀오를 펼치거나 아이패드를 가로로 놓으면 두 쪽으로 넓게 읽습니다.</span></div></li>
-      <li><div><strong data-en="What does it mean?">무슨 뜻일까?</strong>
-          <span data-en="Every verse has EzBible's own plain explanation, a one-line background note where it helps, and Hebrew and Greek words with their meaning. Where Christian traditions read a verse differently, both views appear side by side, the same length.">모든 절에 쉬운 풀이가 있고, 배경을 알면 쉬워지는 절에는 알아 두기를, 히브리어·그리스어 낱말에는 발음과 뜻을 붙였습니다. 교회마다 해석이 갈리는 곳은 한쪽 편을 들지 않고 두 견해를 같은 길이로 나란히 보여 줍니다.</span></div></li>
-      <li><div><strong data-en="Listen as you read.">들으며 읽기.</strong>
-          <span data-en="Every verse in natural Korean and British English voices, female and male. Recordings download in the app, one voice at a time; until then, the device's own voice reads aloud. Play all, repeat a verse, change the speed, set a sleep timer.">모든 절을 한국어와 영국 영어, 여성·남성 목소리로 듣습니다. 녹음은 앱에서 목소리별로 받고, 받기 전에는 기기 음성이 읽어 줍니다. 이어 듣기, 한 절 반복, 속도, 잠들기 타이머.</span></div></li>
-      <li><div><strong data-en="A little every day.">날마다 조금씩.</strong>
-          <span data-en="The verse of the day, a daily goal, reading plans (the Bible in a year, the Gospels in 30 days, Bible stories for children), a reading calendar, reminders, widgets, and Siri.">오늘의 한 절과 하루 목표, 읽기 계획(1년 통독, 30일 복음서, 어린이 이야기 성경), 읽은 날 달력, 알림과 위젯, Siri.</span></div></li>
-      <li><div><strong data-en="Pray and reflect.">묵상과 기도.</strong>
-          <span data-en="A prayer for today for workers, parents or children, quiet music, and a prayer journal you can lock with Face ID.">직장인·부모·자녀를 위한 오늘의 기도문과 조용한 음악, Face ID로 잠그는 기도일기.</span></div></li>
-      <li><div><strong data-en="Free, with nothing attached.">무료, 그리고 아무것도 묻지 않습니다.</strong>
-          <span data-en="No ads, no subscription, no in-app purchases, no sign-up. EzBible has no server and collects no data; your records stay on your device and in your own iCloud.">광고도, 구독도, 앱 안 결제도, 가입도 없습니다. 이지바이블에는 서버가 없어 기록을 모으지 않습니다. 기록은 기기와 여러분의 iCloud에만 있습니다.</span></div></li>
+      <li><div><strong data-en="One verse per screen." data-ja="1画面に1節。">한 화면에 한 절.</strong>
+          <span data-en="All 66 books and 31,102 verses. The English text is the Berean Standard Bible; one tap shows the same verse in the Korean Revised Version (1961). Unfold an iPhone Duo, or turn an iPad sideways, and the Bible opens as two facing pages." data-ja="66巻31,102節を一節ずつめくりながら読みます。韓国語は大韓聖書公会の改訳ハングル版（1961年）を一字一句そのまま、英語は Berean Standard Bible（BSB）です。iPhone Duo を開くか iPad を横向きにすると、見開きで広く読めます。">66권 31,102절을 한 절씩 넘기며 읽습니다. 한국어는 대한성서공회 개역한글판(1961)을 글자 그대로, 영어는 Berean Standard Bible(BSB)입니다. 아이폰 듀오를 펼치거나 아이패드를 가로로 놓으면 두 쪽으로 넓게 읽습니다.</span></div></li>
+      <li><div><strong data-en="What does it mean?" data-ja="どういう意味？">무슨 뜻일까?</strong>
+          <span data-en="Every verse has EzBible's own plain explanation, a one-line background note where it helps, and Hebrew and Greek words with their meaning. Where Christian traditions read a verse differently, both views appear side by side, the same length." data-ja="すべての節にやさしい解説があり、背景を知るとわかりやすくなる節には背景の説明を、ヘブライ語・ギリシア語の単語には発音と意味を付けました。教会によって解釈が分かれる箇所は、どちらか一方の側に立たず、2つの見解を同じ長さで並べて示します。">모든 절에 쉬운 풀이가 있고, 배경을 알면 쉬워지는 절에는 알아 두기를, 히브리어·그리스어 낱말에는 발음과 뜻을 붙였습니다. 교회마다 해석이 갈리는 곳은 한쪽 편을 들지 않고 두 견해를 같은 길이로 나란히 보여 줍니다.</span></div></li>
+      <li><div><strong data-en="Listen as you read." data-ja="聞きながら読む。">들으며 읽기.</strong>
+          <span data-en="Every verse in natural Korean and British English voices, female and male. Recordings download in the app, one voice at a time; until then, the device's own voice reads aloud. Play all, repeat a verse, change the speed, set a sleep timer." data-ja="すべての節を、韓国語とイギリス英語の女性・男性の声で聞けます。録音はアプリ内で声ごとにダウンロードし、ダウンロードするまではデバイスの音声が読み上げます。連続再生、1節リピート、速度調整、スリープタイマー。">모든 절을 한국어와 영국 영어, 여성·남성 목소리로 듣습니다. 녹음은 앱에서 목소리별로 받고, 받기 전에는 기기 음성이 읽어 줍니다. 이어 듣기, 한 절 반복, 속도, 잠들기 타이머.</span></div></li>
+      <li><div><strong data-en="A little every day." data-ja="毎日少しずつ。">날마다 조금씩.</strong>
+          <span data-en="The verse of the day, a daily goal, reading plans (the Bible in a year, the Gospels in 30 days, Bible stories for children), a reading calendar, reminders, widgets, and Siri." data-ja="今日の一節と1日の目標、読書プラン（1年で通読、30日で福音書、子ども向けの聖書物語）、読んだ日のカレンダー、通知とウィジェット、Siri。">오늘의 한 절과 하루 목표, 읽기 계획(1년 통독, 30일 복음서, 어린이 이야기 성경), 읽은 날 달력, 알림과 위젯, Siri.</span></div></li>
+      <li><div><strong data-en="Pray and reflect." data-ja="黙想と祈り。">묵상과 기도.</strong>
+          <span data-en="A prayer for today for workers, parents or children, quiet music, and a prayer journal you can lock with Face ID." data-ja="働く人・親・子どものための今日の祈りと静かな音楽、Face ID でロックできる祈りの日記。">직장인·부모·자녀를 위한 오늘의 기도문과 조용한 음악, Face ID로 잠그는 기도일기.</span></div></li>
+      <li><div><strong data-en="Free, with nothing attached." data-ja="無料。そして、何も求めません。">무료, 그리고 아무것도 묻지 않습니다.</strong>
+          <span data-en="No ads, no subscription, no in-app purchases, no sign-up. EzBible has no server and collects no data; your records stay on your device and in your own iCloud." data-ja="広告も、サブスクリプションも、アプリ内課金も、登録もありません。EzBible にはサーバがないため、記録を集めません。記録はデバイスとご自身の iCloud にだけあります。">광고도, 구독도, 앱 안 결제도, 가입도 없습니다. 이지바이블에는 서버가 없어 기록을 모으지 않습니다. 기록은 기기와 여러분의 iCloud에만 있습니다.</span></div></li>
     </ol>
   </div>
 </section>
 
 <section id="history">
   <div class="wrap">
-    <p class="mono" data-en="What's new">업데이트 기록</p>
-    <h2 data-en="Version history.">버전마다 바뀐 점.</h2>
+    <p class="mono" data-en="What's new" data-ja="アップデート履歴">업데이트 기록</p>
+    <h2 data-en="Version history." data-ja="バージョンごとの変更点。">버전마다 바뀐 점.</h2>
     <ul class="cant">
-      <li><div><strong data-en="1.1 · 6 December 2026">1.1 · 2026년 12월 6일</strong>
-          <span data-en="Bedtime Verses: verses of peace, comfort and thanks over quiet music for 15, 30 or 60 minutes.">잠들기 전 말씀: 묵상 음악 위로 평안·위로·감사의 말씀을 15·30·60분 동안 들려줘요.</span>
-          <span data-en="Recordings download more reliably. Downloads pick up again after you close the app, and Settings lists every voice.">녹음 내려받기가 더 믿음직해졌어요. 앱을 닫았다 열어도 이어서 받고, 설정에서 모든 목소리를 받을 수 있어요.</span>
-          <span data-en="Fixed iCloud sync of your notes, highlights and bookmarks. Your records upload once more after updating.">iCloud로 기록 맞추기가 되지 않던 문제를 고쳤어요. 업데이트하면 기록이 한 번 다시 올라가요.</span>
-          <span data-en="Refinements for large text, VoiceOver and iPad.">큰 글씨와 VoiceOver, iPad 화면을 다듬었어요.</span></div></li>
-      <li><div><strong data-en="1.0 · 5 December 2026 · first release">1.0 · 2026년 12월 5일 · 첫 출시</strong>
-          <span data-en="All 66 books and 31,102 verses, one verse per screen, with a plain explanation and a reading voice for every verse, in Korean and English.">성경 66권 31,102절을 한 화면에 한 절씩, 모든 절에 쉬운 풀이와 읽어 주는 목소리를 붙여 한국어·영어로 냈어요.</span></div></li>
+      <li><div><strong data-en="1.1 · 6 December 2026" data-ja="1.1 · 2026年12月6日">1.1 · 2026년 12월 6일</strong>
+          <span data-en="Bedtime Verses: verses of peace, comfort and thanks over quiet music for 15, 30 or 60 minutes." data-ja="おやすみ前のみことば：黙想の音楽に乗せて、平安・慰め・感謝のみことばを15・30・60分間お聞かせします。">잠들기 전 말씀: 묵상 음악 위로 평안·위로·감사의 말씀을 15·30·60분 동안 들려줘요.</span>
+          <span data-en="Recordings download more reliably. Downloads pick up again after you close the app, and Settings lists every voice." data-ja="録音のダウンロードがより確実になりました。アプリを閉じて開き直しても続きからダウンロードし、設定からすべての声をダウンロードできます。">녹음 내려받기가 더 믿음직해졌어요. 앱을 닫았다 열어도 이어서 받고, 설정에서 모든 목소리를 받을 수 있어요.</span>
+          <span data-en="Fixed iCloud sync of your notes, highlights and bookmarks. Your records upload once more after updating." data-ja="iCloud による記録の同期ができなかった問題を修正しました。アップデートすると、記録がもう一度アップロードされます。">iCloud로 기록 맞추기가 되지 않던 문제를 고쳤어요. 업데이트하면 기록이 한 번 다시 올라가요.</span>
+          <span data-en="Refinements for large text, VoiceOver and iPad." data-ja="大きな文字と VoiceOver、iPad の画面を改善しました。">큰 글씨와 VoiceOver, iPad 화면을 다듬었어요.</span></div></li>
+      <li><div><strong data-en="1.0 · 5 December 2026 · first release" data-ja="1.0 · 2026年12月5日 · 初リリース">1.0 · 2026년 12월 5일 · 첫 출시</strong>
+          <span data-en="All 66 books and 31,102 verses, one verse per screen, with a plain explanation and a reading voice for every verse, in Korean and English." data-ja="聖書66巻31,102節を1画面に1節ずつ、すべての節にやさしい解説と朗読の声を付けて、韓国語・英語で公開しました。">성경 66권 31,102절을 한 화면에 한 절씩, 모든 절에 쉬운 풀이와 읽어 주는 목소리를 붙여 한국어·영어로 냈어요.</span></div></li>
     </ul>
   </div>
 </section>
 
 <section id="note">
   <div class="wrap">
-    <p class="mono" data-en="Please note">알려 드려요</p>
-    <h2 data-en="What you should know first.">먼저 알아 두실 것.</h2>
+    <p class="mono" data-en="Please note" data-ja="ご注意">알려 드려요</p>
+    <h2 data-en="What you should know first." data-ja="最初に知っておいていただきたいこと。">먼저 알아 두실 것.</h2>
     <ul class="cant">
-      <li><div><strong data-en="The explanations were written with AI help.">쉬운 풀이는 AI의 도움으로 썼습니다.</strong>
-          <span data-en="The explanations, notes, original-word glosses and prayers were written with the help of AI and have not yet been reviewed by pastors or theologians. They are study aids, not a Bible translation. The Bible text itself is never written or changed by AI.">쉬운 풀이·알아 두기·견해 정리·원어 낱말 풀이와 기도문은 AI의 도움으로 쓴 글이고, 아직 목회자·신학자의 검수를 받지 않았습니다. 성경 번역이 아니라 이해를 돕는 설명입니다. 성경 본문은 AI가 쓰거나 고치지 않았습니다.</span></div></li>
-      <li><div><strong data-en="Voices, music and pictures are AI-generated.">목소리와 음악, 그림은 AI로 만들었습니다.</strong>
-          <span data-en="The reading voices, the meditation music and the pictures were made with AI.">읽어 주는 목소리, 묵상 음악, 그림은 AI로 만든 것입니다.</span></div></li>
-      <li><div><strong data-en="Some features need Apple Intelligence.">일부 기능은 Apple Intelligence가 필요합니다.</strong>
-          <span data-en="Ask about a verse, chapter summaries, quizzes and search by meaning work only on devices with Apple Intelligence turned on. They run on the device, and their answers can be wrong.">절에 대해 묻기, 장 요약, 퀴즈, 뜻으로 찾기는 Apple Intelligence를 켠 기기에서만 됩니다. 기기 안에서 처리되며, 답이 틀릴 수 있습니다.</span></div></li>
-      <li><div><strong data-en="About the Bible texts.">성경 본문에 대해.</strong>
-          <span data-en="The Berean Standard Bible is in the public domain. According to the Korean Bible Society, the Korean copyright term of the Korean Revised Version (1961) ended on 31 December 2011.">개역한글판(1961)은 대한성서공회 안내에 따르면 한국에서 2011년 12월 31일에 저작재산권 보호기간이 끝났습니다. BSB는 퍼블릭 도메인입니다.</span></div></li>
+      <li><div><strong data-en="The explanations were written with AI help." data-ja="やさしい解説は AI の助けを借りて書きました。">쉬운 풀이는 AI의 도움으로 썼습니다.</strong>
+          <span data-en="The explanations, notes, original-word glosses and prayers were written with the help of AI and have not yet been reviewed by pastors or theologians. They are study aids, not a Bible translation. The Bible text itself is never written or changed by AI." data-ja="やさしい解説・背景の説明・見解のまとめ・原語の単語解説と祈りの文は、AI の助けを借りて書いたもので、まだ牧師や神学者のチェックを受けていません。聖書の翻訳ではなく、理解を助けるための説明です。聖書の本文は、AI が書いたり変えたりしていません。">쉬운 풀이·알아 두기·견해 정리·원어 낱말 풀이와 기도문은 AI의 도움으로 쓴 글이고, 아직 목회자·신학자의 검수를 받지 않았습니다. 성경 번역이 아니라 이해를 돕는 설명입니다. 성경 본문은 AI가 쓰거나 고치지 않았습니다.</span></div></li>
+      <li><div><strong data-en="Voices, music and pictures are AI-generated." data-ja="声と音楽、イラストは AI で作りました。">목소리와 음악, 그림은 AI로 만들었습니다.</strong>
+          <span data-en="The reading voices, the meditation music and the pictures were made with AI." data-ja="朗読の声、黙想の音楽、イラストは AI で作ったものです。">읽어 주는 목소리, 묵상 음악, 그림은 AI로 만든 것입니다.</span></div></li>
+      <li><div><strong data-en="Some features need Apple Intelligence." data-ja="一部の機能には Apple&nbsp;Intelligence が必要です。">일부 기능은 Apple Intelligence가 필요합니다.</strong>
+          <span data-en="Ask about a verse, chapter summaries, quizzes and search by meaning work only on devices with Apple Intelligence turned on. They run on the device, and their answers can be wrong." data-ja="節について質問する、章の要約、クイズ、意味で検索は、Apple Intelligence をオンにしたデバイスでのみ使えます。処理はデバイスの中で行われ、答えが間違っていることがあります。">절에 대해 묻기, 장 요약, 퀴즈, 뜻으로 찾기는 Apple Intelligence를 켠 기기에서만 됩니다. 기기 안에서 처리되며, 답이 틀릴 수 있습니다.</span></div></li>
+      <li><div><strong data-en="About the Bible texts." data-ja="聖書の本文について。">성경 본문에 대해.</strong>
+          <span data-en="The Berean Standard Bible is in the public domain. According to the Korean Bible Society, the Korean copyright term of the Korean Revised Version (1961) ended on 31 December 2011." data-ja="改訳ハングル版（1961年）は、大韓聖書公会の案内によると、韓国での著作財産権の保護期間が2011年12月31日に終了しました。BSB はパブリックドメインです。">개역한글판(1961)은 대한성서공회 안내에 따르면 한국에서 2011년 12월 31일에 저작재산권 보호기간이 끝났습니다. BSB는 퍼블릭 도메인입니다.</span></div></li>
     </ul>
   </div>
 </section>
 
 <section id="support">
   <div class="wrap">
-    <p class="mono" data-en="Support">지원</p>
-    <h2 data-en="Questions, or a mistake you found?">궁금한 점이나 잘못된 곳을 찾으셨나요?</h2>
+    <p class="mono" data-en="Support" data-ja="サポート">지원</p>
+    <h2 data-en="Questions, or a mistake you found?" data-ja="ご質問、または誤りを見つけられましたか？">궁금한 점이나 잘못된 곳을 찾으셨나요?</h2>
     <div class="help">
       <div>
-        <p data-en="Please write to us. Including the book, chapter and verse, and your device (iPhone or iPad, iOS version) helps us answer sooner.">메일로 알려 주세요. 어느 책 몇 장 몇 절인지와 기기(아이폰·아이패드, iOS 버전)를 함께 적어 주시면 더 빨리 도와드릴 수 있어요.</p>
+        <p data-en="Please write to us. Including the book, chapter and verse, and your device (iPhone or iPad, iOS version) helps us answer sooner." data-ja="メールでお知らせください。どの書の何章何節か、そしてお使いのデバイス（iPhone・iPad、iOS のバージョン）を一緒に書いていただくと、より早くお手伝いできます。">메일로 알려 주세요. 어느 책 몇 장 몇 절인지와 기기(아이폰·아이패드, iOS 버전)를 함께 적어 주시면 더 빨리 도와드릴 수 있어요.</p>
         <a class="mail" href="mailto:support@taebonglabs.com?subject=EzBible">support@taebonglabs.com</a>
-        <p style="margin-top:22px" data-en="EzBible collects no personal information. See the &lt;a href=&quot;privacy.html#en&quot;&gt;Privacy Policy&lt;/a&gt;.">이지바이블은 개인정보를 수집하지 않아요. 자세한 내용은 <a href="privacy.html">개인정보 처리방침</a>을 보세요.</p>
+        <p style="margin-top:22px" data-en="EzBible collects no personal information. See the &lt;a href=&quot;privacy.html#en&quot;&gt;Privacy Policy&lt;/a&gt;." data-ja="EzBible は個人情報を収集しません。詳しくは&lt;a href=&quot;privacy.html#en&quot;&gt;プライバシーポリシー&lt;/a&gt;（英語）をご覧ください。">이지바이블은 개인정보를 수집하지 않아요. 자세한 내용은 <a href="privacy.html">개인정보 처리방침</a>을 보세요.</p>
       </div>
       <div class="faq">
-        <details><summary data-en="How do I keep my iPhone and iPad in step?">iPhone과 iPad의 기록을 맞추고 싶어요</summary>
-          <p data-en="When both devices are signed in to the same Apple Account with iCloud on, and Settings → My Records → &quot;Sync with iCloud&quot; is on, your hearts, highlights, notes, words, reading days, prayers and journal stay the same. It is on at first.">두 기기가 같은 Apple 계정으로 로그인되어 있고 iCloud가 켜져 있으면, 설정 → 내 기록 → ‘iCloud로 기록 맞추기’가 켜져 있을 때 저장한 구절, 색칠, 메모, 단어, 읽은 기록, 기도, 일기가 같아져요. 처음에는 켜져 있어요.</p></details>
-        <details><summary data-en="I can't hear anything">소리가 나오지 않아요</summary>
-          <p data-en="First check the volume and Silent Mode. You can choose the voice, the speed and how many times a verse repeats in Settings → Read aloud. Text without a recording is read by the iPhone's own voice; &quot;Premium&quot; voices in iPhone Settings → Accessibility → Read &amp;amp; Speak → Voices sound more natural.">iPhone의 소리 크기와 무음 모드를 먼저 확인해 주세요. 목소리와 읽는 속도, 반복 횟수는 설정 → 소리 내어 읽기에서 고를 수 있어요. 녹음이 없는 글은 iPhone 음성으로 읽어요. iPhone 설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성에서 ‘프리미엄’ 음성을 받으면 더 자연스러워요.</p></details>
-        <details><summary data-en="I don't see Ask, chapter summaries or other AI features">‘묻기’, 장 요약 같은 AI 기능이 안 보여요</summary>
-          <p data-en="These work only on iOS 26 or later, on devices with Apple Intelligence turned on (iPhone Settings → Apple Intelligence &amp;amp; Siri). It can take a while to get ready the first time. Answers written by AI can be wrong.">이 기능들은 iOS 26 이상에서 Apple Intelligence를 켠 기기에서만 쓸 수 있어요. iPhone 설정 → Apple Intelligence 및 Siri에서 켤 수 있고, 처음 켜면 준비하는 데 시간이 걸릴 수 있어요. AI가 쓴 답은 틀릴 수 있어요.</p></details>
-        <details><summary data-en="How do I lock my prayer journal?">기도일기를 잠그고 싶어요</summary>
-          <p data-en="Turn on Settings → &quot;Lock Prayer Journal&quot;. It opens with Face ID, Touch ID or your iPhone passcode, and locks again when you leave the app. An iPhone passcode must be set first.">설정 → ‘기도일기 잠금’을 켜면 Face ID·Touch ID나 iPhone 암호로 열고, 앱을 나가면 다시 잠겨요. 먼저 iPhone 암호가 설정되어 있어야 해요.</p></details>
-        <details><summary data-en="Who wrote the explanations?">쉬운 풀이는 누가 썼나요?</summary>
-          <p data-en="The explanations, notes, original-word glosses and prayers were written with the help of AI and have not yet been reviewed by pastors or theologians. The Bible text itself is not changed. The explanations are study aids, not a Bible translation. If you find a mistake, please tell us at the address on this page.">쉬운 풀이·알아 두기·견해 정리·원어 낱말 풀이·기도문은 AI의 도움으로 쓴 글이고, 아직 목회자·신학자의 검수를 받지 않았어요. 성경 본문은 바꾸지 않았어요. 풀이는 이해를 돕는 설명이며 성경 번역본이 아니에요. 잘못된 곳을 찾으시면 이 페이지의 메일로 알려 주세요.</p></details>
-        <details><summary data-en="Which Bible text does EzBible use?">어떤 성경 본문을 쓰나요?</summary>
-          <p data-en="English: the Berean Standard Bible (BSB). Korean: the Korean Revised Version (Korean Bible Society, 1961), word for word.">한국어는 개역한글판(대한성서공회, 1961)을 글자 그대로, 영어는 Berean Standard Bible(BSB)을 실었어요.</p></details>
-        <details><summary data-en="How do I delete my records?">기록을 지우고 싶어요</summary>
-          <p data-en="In Settings → My Records you can clear saved verses, notes, the word list, highlights and reading days. While syncing is on, they are cleared on your other devices too, and can't be restored.">설정 → 내 기록에서 저장한 구절, 메모, 단어장, 색칠한 구절, 읽은 날 기록을 지울 수 있어요. 기록 맞추기가 켜져 있으면 다른 기기에서도 지워지고, 되돌릴 수 없어요.</p></details>
+        <details><summary data-en="How do I keep my iPhone and iPad in step?" data-ja="iPhone と iPad の記録をそろえたい">iPhone과 iPad의 기록을 맞추고 싶어요</summary>
+          <p data-en="When both devices are signed in to the same Apple Account with iCloud on, and Settings → My Records → &quot;Sync with iCloud&quot; is on, your hearts, highlights, notes, words, reading days, prayers and journal stay the same. It is on at first." data-ja="2台のデバイスが同じ Apple アカウントでサインインしていて iCloud がオンになっており、アプリの Settings → My Records →「Sync with iCloud」がオンのとき、保存した聖句、ハイライト、メモ、単語、読書の記録、祈り、日記が同じになります。最初はオンになっています。">두 기기가 같은 Apple 계정으로 로그인되어 있고 iCloud가 켜져 있으면, 설정 → 내 기록 → ‘iCloud로 기록 맞추기’가 켜져 있을 때 저장한 구절, 색칠, 메모, 단어, 읽은 기록, 기도, 일기가 같아져요. 처음에는 켜져 있어요.</p></details>
+        <details><summary data-en="I can't hear anything" data-ja="音が出ない">소리가 나오지 않아요</summary>
+          <p data-en="First check the volume and Silent Mode. You can choose the voice, the speed and how many times a verse repeats in Settings → Read aloud. Text without a recording is read by the iPhone's own voice; &quot;Premium&quot; voices in iPhone Settings → Accessibility → Read &amp;amp; Speak → Voices sound more natural." data-ja="まず iPhone の音量と消音モードを確認してください。声や読む速度、繰り返しの回数は、アプリの Settings → Read aloud で選べます。録音のない文は iPhone の音声で読み上げます。iPhone の「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」で「プレミアム」の音声をダウンロードすると、より自然になります。">iPhone의 소리 크기와 무음 모드를 먼저 확인해 주세요. 목소리와 읽는 속도, 반복 횟수는 설정 → 소리 내어 읽기에서 고를 수 있어요. 녹음이 없는 글은 iPhone 음성으로 읽어요. iPhone 설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성에서 ‘프리미엄’ 음성을 받으면 더 자연스러워요.</p></details>
+        <details><summary data-en="I don't see Ask, chapter summaries or other AI features" data-ja="「Ask」や章の要約などの AI 機能が見当たらない">‘묻기’, 장 요약 같은 AI 기능이 안 보여요</summary>
+          <p data-en="These work only on iOS 26 or later, on devices with Apple Intelligence turned on (iPhone Settings → Apple Intelligence &amp;amp; Siri). It can take a while to get ready the first time. Answers written by AI can be wrong." data-ja="これらの機能は、iOS 26 以降で Apple Intelligence をオンにしたデバイスでのみ使えます。iPhone の「設定」→「Apple Intelligence と Siri」でオンにでき、初めてオンにしたときは準備に時間がかかることがあります。AI が書いた答えは間違っていることがあります。">이 기능들은 iOS 26 이상에서 Apple Intelligence를 켠 기기에서만 쓸 수 있어요. iPhone 설정 → Apple Intelligence 및 Siri에서 켤 수 있고, 처음 켜면 준비하는 데 시간이 걸릴 수 있어요. AI가 쓴 답은 틀릴 수 있어요.</p></details>
+        <details><summary data-en="How do I lock my prayer journal?" data-ja="祈りの日記をロックしたい">기도일기를 잠그고 싶어요</summary>
+          <p data-en="Turn on Settings → &quot;Lock Prayer Journal&quot;. It opens with Face ID, Touch ID or your iPhone passcode, and locks again when you leave the app. An iPhone passcode must be set first." data-ja="アプリの Settings →「Lock Prayer Journal」をオンにすると、Face ID・Touch ID または iPhone のパスコードで開くようになり、アプリを離れると再びロックされます。先に iPhone のパスコードを設定しておく必要があります。">설정 → ‘기도일기 잠금’을 켜면 Face ID·Touch ID나 iPhone 암호로 열고, 앱을 나가면 다시 잠겨요. 먼저 iPhone 암호가 설정되어 있어야 해요.</p></details>
+        <details><summary data-en="Who wrote the explanations?" data-ja="やさしい解説は誰が書いたのですか？">쉬운 풀이는 누가 썼나요?</summary>
+          <p data-en="The explanations, notes, original-word glosses and prayers were written with the help of AI and have not yet been reviewed by pastors or theologians. The Bible text itself is not changed. The explanations are study aids, not a Bible translation. If you find a mistake, please tell us at the address on this page." data-ja="やさしい解説・背景の説明・見解のまとめ・原語の単語解説・祈りの文は、AI の助けを借りて書いたもので、まだ牧師や神学者のチェックを受けていません。聖書の本文は変えていません。解説は理解を助けるための説明で、聖書の翻訳ではありません。誤りを見つけたら、このページのメールアドレスまでお知らせください。">쉬운 풀이·알아 두기·견해 정리·원어 낱말 풀이·기도문은 AI의 도움으로 쓴 글이고, 아직 목회자·신학자의 검수를 받지 않았어요. 성경 본문은 바꾸지 않았어요. 풀이는 이해를 돕는 설명이며 성경 번역본이 아니에요. 잘못된 곳을 찾으시면 이 페이지의 메일로 알려 주세요.</p></details>
+        <details><summary data-en="Which Bible text does EzBible use?" data-ja="どの聖書の本文を使っていますか？">어떤 성경 본문을 쓰나요?</summary>
+          <p data-en="English: the Berean Standard Bible (BSB). Korean: the Korean Revised Version (Korean Bible Society, 1961), word for word." data-ja="韓国語は改訳ハングル版（大韓聖書公会、1961年）を一字一句そのまま、英語は Berean Standard Bible（BSB）を収録しています。">한국어는 개역한글판(대한성서공회, 1961)을 글자 그대로, 영어는 Berean Standard Bible(BSB)을 실었어요.</p></details>
+        <details><summary data-en="How do I delete my records?" data-ja="記録を消したい">기록을 지우고 싶어요</summary>
+          <p data-en="In Settings → My Records you can clear saved verses, notes, the word list, highlights and reading days. While syncing is on, they are cleared on your other devices too, and can't be restored." data-ja="アプリの Settings → My Records で、保存した聖句、メモ、単語帳、ハイライトした聖句、読んだ日の記録を消去できます。記録の同期がオンのときは、ほかのデバイスからも消え、元に戻せません。">설정 → 내 기록에서 저장한 구절, 메모, 단어장, 색칠한 구절, 읽은 날 기록을 지울 수 있어요. 기록 맞추기가 켜져 있으면 다른 기기에서도 지워지고, 되돌릴 수 없어요.</p></details>
       </div>
     </div>
   </div>
@@ -345,29 +347,10 @@
 <footer>
   <div class="wrap">
     <p>© 2026 Taebong Labs (태봉랩스)</p>
-    <p><a href="privacy.html" data-en="Privacy Policy">개인정보 처리방침</a> · <a href="../" data-en="All apps">다른 앱 보기</a></p>
-    <p data-en="iPhone, iPad, Face ID, iCloud, Siri, Apple Intelligence and App Store are trademarks of Apple Inc.">iPhone, iPad, Face ID, iCloud, Siri, Apple Intelligence, App Store는 Apple Inc.의 상표입니다.</p>
+    <p><a href="privacy.html" data-en="Privacy Policy" data-ja="プライバシーポリシー">개인정보 처리방침</a> · <a href="../" data-en="All apps" data-ja="ほかのアプリを見る">다른 앱 보기</a></p>
+    <p data-en="iPhone, iPad, Face ID, iCloud, Siri, Apple Intelligence and App Store are trademarks of Apple Inc." data-ja="iPhone、iPad、Face&nbsp;ID、iCloud、Siri、Apple&nbsp;Intelligence、App&nbsp;Store は Apple&nbsp;Inc. の商標です。">iPhone, iPad, Face&nbsp;ID, iCloud, Siri, Apple&nbsp;Intelligence, App&nbsp;Store는 Apple&nbsp;Inc.의 상표입니다.</p>
   </div>
 </footer>
 
-<script>
-(function () {
-  var root = document.documentElement, btn = document.getElementById('lang');
-  function set(en) {
-    root.lang = en ? 'en' : 'ko';
-    var nodes = document.querySelectorAll('[data-en]');
-    for (var i = 0; i < nodes.length; i++) {
-      var el = nodes[i];
-      if (el.getAttribute('data-ko') === null) el.setAttribute('data-ko', el.innerHTML);
-      el.innerHTML = en ? el.getAttribute('data-en') : el.getAttribute('data-ko');
-    }
-    btn.textContent = en ? '한국어' : 'EN';
-    btn.setAttribute('aria-label', en ? '한국어로 보기' : 'Switch to English');
-  }
-  btn.addEventListener('click', function () { set(root.lang !== 'en'); });
-  // App Store's English support link lands here: show English unless the browser prefers Korean.
-  if (location.hash === '#en' || !/^ko\b/i.test(navigator.language || 'ko')) set(true);
-})();
-</script>
 </body>
 </html>

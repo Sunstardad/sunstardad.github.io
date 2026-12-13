@@ -71,6 +71,7 @@
           background: var(--accent); color: var(--paper); border-radius: 999px; padding: 14px 24px; text-decoration: none; }
   .soon i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); animation: blink 2.4s ease-in-out infinite; }
   @keyframes blink { 50% { opacity: .25; } }
+  #android code { word-break: break-all; font-size: .92em; }
 
   .phone { position: relative; width: 100%; max-width: 330px; justify-self: center; border-radius: 48px; padding: 11px;
            background: #1d1714; box-shadow: 0 40px 80px rgba(var(--accent-rgb), .28), 0 0 0 1px rgba(0, 0, 0, .25); }
@@ -173,7 +174,7 @@
   <div class="wrap ld-row"><div id="lang-dial" class="ld" data-static=".top > .wrap:not(.ld-row), main > section"></div></div>
   <div class="wrap">
     <div>
-      <p class="mono" data-en="N° 003 · iPhone · iPad" data-ja="N° 003 · iPhone · iPad">N° 003 · 아이폰 · 아이패드</p>
+      <p class="mono" data-en="N° 003 · iPhone · iPad · Android" data-ja="N° 003 · iPhone · iPad · Android">N° 003 · 아이폰 · 아이패드 · 안드로이드</p>
       <div class="name">
         <img src="icon.png" alt="이지바이블 앱 아이콘" data-en-alt="EzBible app icon" data-ja-alt="EzBible のアプリアイコン" width="96" height="96">
         <h1 data-en="EzBible" data-ja="EzBible">이지바이블</h1>
@@ -182,7 +183,8 @@
       <p class="lead" data-en="Swipe up for the next verse. All 66 books, one verse per screen, with a plain explanation under every verse, and every verse read aloud. The Berean Standard Bible, with the Korean text one tap away." data-ja="上にスワイプすると次の節へ。聖書66巻を1画面に1節ずつ、すべての節の下にあるやさしい解説と一緒に読み、聞けます。韓国語の改訳ハングル版の本文は一字も変えずに、英語の聖書（BSB）もすぐ隣に。">위로 넘기면 다음 절. 성경 66권을 한 화면에 한 절씩, 모든 절 아래 쉬운 풀이와 함께 읽고 듣습니다. 개역한글 본문은 글자 하나 바꾸지 않고, 영어 성경(BSB)도 바로 옆에.</p>
       <div class="get">
         <a class="soon" href="https://apps.apple.com/app/id6842729838" data-en="Download on the App Store" data-ja="App Store で入手">App Store에서 받기</a>
-        <span class="mono" data-en="Free · no ads, no sign-up · iOS 26.4 or later · Korean, English" data-ja="無料 · 広告・登録なし · iOS 26.4 以降 · 韓国語・英語">무료 · 광고·가입 없음 · iOS 26.4 이상 · 한국어·영어</span>
+        <a class="soon" href="#android" data-en="Android (APK)" data-ja="Android（APK）">안드로이드(APK)</a>
+        <span class="mono" data-en="Free · no ads, no sign-up · iOS 26.4 or later · Android 8 or later · Korean, English" data-ja="無料 · 広告・登録なし · iOS 26.4 以降 · Android 8 以降 · 韓国語・英語">무료 · 광고·가입 없음 · iOS 26.4 이상 · 안드로이드 8 이상 · 한국어·영어</span>
       </div>
     </div>
     <div class="stage"><div class="phone">
@@ -280,11 +282,35 @@
   </div>
 </section>
 
+<section id="android">
+  <div class="wrap">
+    <p class="mono" data-en="Android" data-ja="Android">안드로이드</p>
+    <h2 data-en="On Galaxy and other Android phones too." data-ja="Galaxy などの Android でも。">갤럭시와 안드로이드에서도.</h2>
+    <p class="lead" data-en="The same Bible, explanations and voices, for Android phones and tablets (Android 8 or later), including Galaxy Z Fold and Flip. Download the app file below and install it. It is free, like the iPhone app." data-ja="同じ聖書・解説・朗読の声を、Android のスマートフォンとタブレット（Android 8 以降、Galaxy Z Fold・Flip を含む）で。下のボタンからアプリのファイルをダウンロードしてインストールします。iPhone 版と同じく無料です。">같은 성경과 풀이, 목소리를 안드로이드 휴대폰과 태블릿(안드로이드 8 이상, 갤럭시 Z 폴드·플립 포함)에서도 씁니다. 아래 단추로 앱 파일을 받아 설치하세요. 아이폰 앱처럼 무료입니다.</p>
+    <div class="get">
+      <a class="soon" href="https://github.com/Sunstardad/sunstardad.github.io/releases/download/ezbible-android-1.0/ezbible-1.0.apk" data-en="Download for Android (APK)" data-ja="Android 版をダウンロード（APK）">안드로이드용 받기(APK)</a>
+      <span class="mono" data-en="Version 1.0 · 13 December 2026 · 154 MB (Wi-Fi recommended)" data-ja="バージョン 1.0 · 2026年12月13日 · 154 MB（Wi-Fi 推奨）">버전 1.0 · 2026년 12월 13일 · 154MB(Wi-Fi 권장)</span>
+    </div>
+    <ol class="ways">
+      <li><div><strong data-en="Installing it." data-ja="インストールのしかた。">설치하는 법.</strong>
+          <span data-en="Open the downloaded file. If your phone says apps from this source are blocked, tap Settings, turn on &quot;Allow from this source&quot;, go back and tap Install. You can turn the setting off again afterwards." data-ja="ダウンロードしたファイルを開きます。「この提供元のアプリはブロックされています」と表示されたら、「設定」で「この提供元を許可」をオンにし、戻って「インストール」をタップします。インストール後は、この設定をオフに戻してもかまいません。">받은 파일을 엽니다. ‘이 출처의 앱 설치가 차단되어 있다’는 안내가 나오면 ‘설정’에서 ‘이 출처 허용’을 켜고, 돌아와 ‘설치’를 누릅니다. 설치한 뒤에는 이 설정을 다시 꺼도 됩니다.</span></div></li>
+      <li><div><strong data-en="Updates." data-ja="アップデート。">업데이트.</strong>
+          <span data-en="The app does not update itself. New versions are listed in the version history below; download and install one over the old app and your records stay." data-ja="アプリは自動ではアップデートされません。新しいバージョンは下のアップデート履歴に載せます。ダウンロードして上書きインストールすれば、記録はそのまま残ります。">앱은 스스로 업데이트하지 않습니다. 새 버전은 아래 업데이트 기록에 올리며, 받아서 그 위에 설치하면 기록은 그대로 남습니다.</span></div></li>
+      <li><div><strong data-en="What is different from the iPhone app." data-ja="iPhone 版との違い。">아이폰 앱과 다른 점.</strong>
+          <span data-en="There is no iCloud sync, no Apple Intelligence features and no Siri. To move your records to a new phone, use Export Records and Import Records in Settings." data-ja="iCloud による同期、Apple Intelligence の機能、Siri はありません。新しいスマートフォンに記録を移すときは、設定の「記録の書き出し」と「記録の読み込み」を使います。">iCloud 기록 맞추기, Apple Intelligence 기능, Siri는 없습니다. 새 휴대폰으로 기록을 옮길 때는 설정의 ‘기록 내보내기’와 ‘기록 가져오기’를 씁니다.</span></div></li>
+      <li><div><strong data-en="Checking the file." data-ja="ファイルの確認。">파일 확인.</strong>
+          <span data-en="The file is signed by Taebong Labs. SHA-256: <code>683874c594b7bc8c4fb9c089307fdca77edf18b412f32d72b66f9a8b0cd6eb77</code>" data-ja="ファイルは Taebong Labs が署名しています。SHA-256：<code>683874c594b7bc8c4fb9c089307fdca77edf18b412f32d72b66f9a8b0cd6eb77</code>">파일은 태봉랩스가 서명했습니다. SHA-256: <code>683874c594b7bc8c4fb9c089307fdca77edf18b412f32d72b66f9a8b0cd6eb77</code></span></div></li>
+    </ol>
+  </div>
+</section>
+
 <section id="history">
   <div class="wrap">
     <p class="mono" data-en="What's new" data-ja="アップデート履歴">업데이트 기록</p>
     <h2 data-en="Version history." data-ja="バージョンごとの変更点。">버전마다 바뀐 점.</h2>
     <ul class="cant">
+      <li><div><strong data-en="Android 1.0 · 13 December 2026 · first release" data-ja="Android 1.0 · 2026年12月13日 · 初リリース">안드로이드 1.0 · 2026년 12월 13일 · 첫 출시</strong>
+          <span data-en="EzBible for Android phones and tablets: the whole Bible with explanations, reading voices, the Bible map, Today's Prayer, the prayer journal, and meanings for English words." data-ja="Android のスマートフォンとタブレット向けの EzBible：聖書全体と解説、朗読の声、聖書地図、今日の祈り、祈りの日記、英単語の意味。">안드로이드 휴대폰·태블릿용 이지바이블: 성경 전체와 쉬운 풀이, 읽어 주는 목소리, 성경 지도, 오늘의 기도, 기도일기, 영어 단어 뜻.</span></div></li>
       <li><div><strong data-en="1.3 · 11 December 2026" data-ja="1.3 · 2026年12月11日">1.3 · 2026년 12월 11일</strong>
           <span data-en="Bible Map: tap &quot;See it on the map&quot; in the explanation to see the places in that verse on a map. Places whose location is only estimated get a grey pin." data-ja="聖書地図：解説から、その節に出てくる場所を地図で見られます。位置が推定の場所は灰色のピンで示します。">성경 지도: 풀이에서 ‘지도에서 보기’를 누르면 그 절에 나오는 장소를 지도에서 볼 수 있어요. 위치가 추정인 곳은 회색 핀으로 보여 줘요.</span>
           <span data-en="On iPad and Mac, settings hints now name the device you are using." data-ja="iPad と Mac では、設定の案内にお使いの機器の名前が出るようになりました。">iPad와 Mac에서는 설정 안내가 그 기기 이름으로 나와요.</span></div></li>
@@ -355,7 +381,7 @@
   <div class="wrap">
     <p>© 2026 Taebong Labs (태봉랩스)</p>
     <p><a href="privacy.html" data-en="Privacy Policy" data-ja="プライバシーポリシー">개인정보 처리방침</a> · <a href="../" data-en="All apps" data-ja="ほかのアプリを見る">다른 앱 보기</a></p>
-    <p data-en="iPhone, iPad, Face ID, iCloud, Siri, Apple Intelligence and App Store are trademarks of Apple Inc." data-ja="iPhone、iPad、Face&nbsp;ID、iCloud、Siri、Apple&nbsp;Intelligence、App&nbsp;Store は Apple&nbsp;Inc. の商標です。">iPhone, iPad, Face&nbsp;ID, iCloud, Siri, Apple&nbsp;Intelligence, App&nbsp;Store는 Apple&nbsp;Inc.의 상표입니다.</p>
+    <p data-en="iPhone, iPad, Face ID, iCloud, Siri, Apple Intelligence and App Store are trademarks of Apple Inc. Android is a trademark of Google LLC. Galaxy is a trademark of Samsung Electronics." data-ja="iPhone、iPad、Face&nbsp;ID、iCloud、Siri、Apple&nbsp;Intelligence、App&nbsp;Store は Apple&nbsp;Inc. の商標です。Android は Google&nbsp;LLC の商標です。Galaxy は Samsung&nbsp;Electronics の商標です。">iPhone, iPad, Face&nbsp;ID, iCloud, Siri, Apple&nbsp;Intelligence, App&nbsp;Store는 Apple&nbsp;Inc.의 상표입니다. Android는 Google&nbsp;LLC의 상표입니다. Galaxy는 삼성전자의 상표입니다.</p>
   </div>
 </footer>
 

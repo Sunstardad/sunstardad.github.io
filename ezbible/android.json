@@ -1,9 +1,9 @@
 {
- "versionCode": 4,
- "versionName": "1.0.3",
- "url": "https://github.com/Sunstardad/sunstardad.github.io/releases/download/ezbible-android-1.0.3/ezbible-1.0.3.apk",
+ "versionCode": 5,
+ "versionName": "1.0.4",
+ "url": "https://github.com/Sunstardad/sunstardad.github.io/releases/download/ezbible-android-1.0.4/ezbible-1.0.4.apk",
  "bytes": 166121109,
- "sha256": "685fc59cb22d1773a4b5716e3c47f8b0890cee743e6223a29d5a6f901c2e3f42",
- "ko": "모든 성경 낱말을 원어와 한국어 뜻으로 보는 '원어 자세히 보기'가 생겼어요.",
- "en": "New in the Korean version: every word of the Bible in Hebrew, Aramaic or Greek, with its Korean meaning."
+ "sha256": "0ef0b06c268df5910905f71324d8cb36a6f728f696ce2f588703928d8a8a7f2f",
+ "ko": "'원어 자세히 보기'에서 긴 낱말이 중간에 끊기던 문제를 고쳤어요.",
+ "en": "Long Greek and Hebrew words are no longer cut in two in the Korean version's original-language view."
 }

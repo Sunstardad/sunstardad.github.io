@@ -1,9 +1,9 @@
 {
- "versionCode": 5,
- "versionName": "1.0.4",
- "url": "https://github.com/Sunstardad/sunstardad.github.io/releases/download/ezbible-android-1.0.4/ezbible-1.0.4.apk",
- "bytes": 166121109,
- "sha256": "0ef0b06c268df5910905f71324d8cb36a6f728f696ce2f588703928d8a8a7f2f",
- "ko": "'원어 자세히 보기'에서 긴 낱말이 중간에 끊기던 문제를 고쳤어요.",
- "en": "Long Greek and Hebrew words are no longer cut in two in the Korean version's original-language view."
+ "versionCode": 6,
+ "versionName": "1.0.5",
+ "url": "https://github.com/Sunstardad/sunstardad.github.io/releases/download/ezbible-android-1.0.5/ezbible-1.0.5.apk",
+ "bytes": 166140495,
+ "sha256": "f45fd7ba499e508f0705e41dc6e8c2d8e5a15a85d93620d43127e607407dcd98",
+ "ko": "'성경 속 여정'이 생겼어요. 성경 탭의 '여정'에서 아브라함, 출애굽, 바울의 길을 지도로 따라가 보세요.",
+ "en": "New: Bible Journeys. Follow Abraham, the Exodus and Paul on a map from the Bible tab."
 }

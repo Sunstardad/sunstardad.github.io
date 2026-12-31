@@ -1,9 +1,9 @@
 {
- "versionCode": 6,
- "versionName": "1.0.5",
- "url": "https://github.com/Sunstardad/sunstardad.github.io/releases/download/ezbible-android-1.0.5/ezbible-1.0.5.apk",
+ "versionCode": 7,
+ "versionName": "1.0.6",
+ "url": "https://github.com/Sunstardad/sunstardad.github.io/releases/download/ezbible-android-1.0.6/ezbible-1.0.6.apk",
  "bytes": 166140495,
- "sha256": "f45fd7ba499e508f0705e41dc6e8c2d8e5a15a85d93620d43127e607407dcd98",
- "ko": "'성경 속 여정'이 생겼어요. 성경 탭의 '여정'에서 아브라함, 출애굽, 바울의 길을 지도로 따라가 보세요.",
- "en": "New: Bible Journeys. Follow Abraham, the Exodus and Paul on a map from the Bible tab."
+ "sha256": "2359a63f2601b665ccc6588e44bcdac3e3bb526b62ba61d642981e37077dbca1",
+ "ko": "'성경 속 여정'이 생겼어요. 일부 태블릿에서 성경 탭의 책 이름 하나가 보이지 않던 문제도 고쳤어요.",
+ "en": "New: Bible Journeys. Also fixes a missing book name in the Bible tab on some tablets."
 }
